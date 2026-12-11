@@ -1,0 +1,14 @@
+[
+ {
+  "width": 1280,
+  "height": 800,
+  "locale": "ko",
+  "path": "production/evidence/style-neon-desktop-ko.png"
+ },
+ {
+  "width": 1280,
+  "height": 800,
+  "locale": "en",
+  "path": "production/evidence/style-neon-desktop-en.png"
+ }
+]

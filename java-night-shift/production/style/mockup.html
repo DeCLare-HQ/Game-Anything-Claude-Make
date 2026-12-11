@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Night Shift Line — style mock-up</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root[data-pack="neon"] {
+  --sky:#090f16; --surface:#172431; --ink:#eef6ee; --accent:#82e0d7; --on-accent:#0c2225;
+  --danger:#ffc58a; --success:#b3e8a6; --mid:#748c9f; --night:#0b141d; --ground:#2d4352;
+  --r-lg:6px; --r-sm:4px; --ui:'IBM Plex Mono','Noto Sans KR',monospace; --body:'Noto Sans KR','IBM Plex Mono',sans-serif;
+  --kw:#82e0d7; --num:#ffc58a; --str:#b3e8a6; --cmt:#748c9f; --belt:#2d4352; --crate:#172431; --crate-edge:#82e0d7;
+  --glow: drop-shadow(0 0 6px rgba(130,224,215,.55));
+  --glow-warm: drop-shadow(0 0 8px rgba(255,197,138,.6));
+  --panel:#0f1a24;
+}
+:root[data-pack="flat"] {
+  --sky:#fbf4da; --surface:#fff8e2; --ink:#163346; --accent:#3a6357; --on-accent:#fff7dc;
+  --danger:#ad402c; --success:#387664; --mid:#5699ac; --night:#173449; --ground:#d0dfb3;
+  --r-lg:24px; --r-sm:9px; --ui:'Atkinson Hyperlegible','Noto Sans KR',sans-serif; --body:'Noto Sans KR','Atkinson Hyperlegible',sans-serif;
+  --kw:#3a6357; --num:#ad402c; --str:#387664; --cmt:#5699ac; --belt:#5699ac; --crate:#f1c27a; --crate-edge:#163346;
+  --glow: none; --glow-warm: none;
+  --panel:#fff8e2;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:100%; height:100%; background:var(--sky); color:var(--ink); font-family:var(--body); overflow:hidden; }
+.app { display:grid; width:100vw; height:100vh; gap:12px; padding:12px; }
+.desktop .app { grid-template-columns: 1fr 510px; grid-template-rows: 56px 1fr; }
+.tablet .app { grid-template-columns: 1fr; grid-template-rows: 64px 1fr 280px; }
+.tablet .fail { left:18px; right:auto; bottom:12px; width:56%; font-size:13px; padding:8px 12px; }
+.hud { grid-column:1/-1; display:flex; align-items:center; gap:14px; padding:0 16px; background:var(--panel);
+  border:1px solid var(--ground); border-radius:var(--r-sm); font-family:var(--ui); }
+:root[data-pack="neon"] .hud { border-inline-start:3px solid var(--accent); }
+:root[data-pack="flat"] .hud { box-shadow:0 2px 0 var(--ink); border-color:var(--ink); }
+.title { font-weight:700; font-size:20px; letter-spacing:.02em; }
+.title small { font-weight:500; font-size:13px; color:var(--mid); margin-inline-start:8px; }
+.spacer { flex:1; }
+.read { display:flex; flex-direction:column; align-items:flex-start; line-height:1.1; }
+.read b { font-size:20px; font-variant-numeric:tabular-nums; }
+.read span { font-size:12px; color:var(--mid); }
+.cells { display:flex; gap:3px; }
+.cells i { width:10px; height:18px; border:1px solid var(--accent); border-radius:2px; }
+.cells i.on { background:var(--accent); }
+.lang { font-family:var(--ui); font-size:13px; border:1px solid var(--mid); border-radius:var(--r-sm); padding:5px 9px; color:var(--ink); }
+.world { position:relative; background:var(--night); border:1px solid var(--ground); border-radius:var(--r-lg); overflow:hidden; }
+:root[data-pack="flat"] .world { background:#e9f1d6; border-color:var(--ink); box-shadow:0 2px 0 var(--ink); }
+.world > svg { position:absolute; inset:0; width:100%; height:100%; }
+.foreman { position:absolute; left:16px; top:16px; display:flex; gap:10px; align-items:flex-start; max-width:58%; }
+.monitor svg { display:block; width:100%; height:100%; }
+.monitor { width:64px; height:64px; border-radius:var(--r-sm); border:2px solid var(--accent); background:var(--surface); flex:none; overflow:hidden; }
+.bubble { background:var(--surface); border:1px solid var(--mid); border-radius:var(--r-sm); padding:8px 11px; font-size:14px; line-height:1.45; }
+.bubble b { display:block; font-family:var(--ui); font-size:12px; color:var(--mid); }
+.fail { position:absolute; right:18px; bottom:18px; width:min(360px,44%); background:var(--panel); border:1px solid var(--danger);
+  border-inline-start:4px solid var(--danger); border-radius:var(--r-sm); padding:10px 13px; font-size:14px; line-height:1.5; }
+.fail .h { font-family:var(--ui); font-weight:700; color:var(--danger); font-size:14px; }
+.fail code { font-family:'IBM Plex Mono',monospace; font-size:13px; }
+.side { display:flex; flex-direction:column; gap:12px; min-height:0; }
+.panel { background:var(--panel); border:1px solid var(--ground); border-radius:var(--r-lg); display:flex; flex-direction:column; min-height:0; }
+:root[data-pack="flat"] .panel { border-color:var(--ink); box-shadow:0 2px 0 var(--ink); }
+.tabs { display:flex; gap:6px; padding:10px 12px 0; font-family:var(--ui); }
+.tab { padding:7px 14px; border-radius:var(--r-sm) var(--r-sm) 0 0; font-size:14px; color:var(--mid); border:1px solid transparent; border-bottom:none; }
+.tab.on { color:var(--ink); border-color:var(--ground); background:var(--surface); }
+.tabs .meta { margin-inline-start:auto; font-size:12px; color:var(--mid); align-self:center; }
+.code { flex:1; background:var(--surface); margin:0 12px; border-radius:0 var(--r-sm) var(--r-sm) var(--r-sm); padding:12px 0;
+  font-family:'IBM Plex Mono',monospace; font-size:13.5px; line-height:1.85; overflow:hidden; }
+.ln { display:flex; padding:0 12px 0 0; }
+.ln .src, .blk .src { white-space:pre; }
+.ln .n { width:32px; text-align:right; padding-inline-end:10px; color:var(--cmt); flex:none; }
+.ln.cur { background:rgba(255,197,138,.13); box-shadow:inset 3px 0 0 var(--danger); }
+:root[data-pack="flat"] .ln.cur { background:rgba(173,64,44,.10); }
+.k { color:var(--kw); font-weight:600; } .nu { color:var(--num); } .t { color:var(--mid); } .c { color:var(--cmt); font-style:italic; }
+.err { text-decoration: wavy underline var(--danger); text-underline-offset:4px; }
+.controls { display:flex; gap:8px; padding:12px; font-family:var(--ui); }
+.btn { flex:1; text-align:center; padding:11px 8px; border-radius:var(--r-sm); border:1px solid var(--mid); font-size:15px; font-weight:600; }
+.btn.primary { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+.shelf { padding:10px 12px 12px; }
+.shelf .h { font-family:var(--ui); font-size:12px; color:var(--mid); margin-bottom:8px; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { font-family:'IBM Plex Mono',monospace; font-size:13px; padding:6px 10px; border:1px solid var(--mid); border-radius:var(--r-sm); background:var(--surface); }
+.chip.lock { opacity:.45; border-style:dashed; }
+/* tablet blocks */
+.blocks { display:grid; grid-template-columns: 1fr 300px; gap:12px; min-height:0; }
+.prog { padding:10px 12px; display:flex; flex-direction:column; gap:5px; overflow:hidden; }
+.blk { font-family:'IBM Plex Mono',monospace; font-size:16px; padding:8px 14px; min-height:44px; border-radius:var(--r-sm); background:var(--surface);
+  border:1px solid var(--mid); display:flex; align-items:center; gap:10px; white-space:pre; }
+.blk.loop { border-inline-start:6px solid var(--kw); }
+.blk.in { margin-inline-start:34px; }
+.blk.cur { border-color:var(--danger); box-shadow:0 0 0 2px var(--danger) inset; }
+.blk .grip { color:var(--mid); font-size:14px; }
+.blk.slot { border-style:dashed; color:var(--mid); justify-content:center; font-family:var(--ui); font-size:14px; }
+.palette { padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
+.palette .blk { font-size:14px; min-height:48px; }
+.tctl { display:flex; gap:8px; }
+.tctl .btn { min-height:52px; display:flex; align-items:center; justify-content:center; }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const pack = q.get('pack') || 'neon', lang = q.get('lang') || 'ko', device = q.get('device') || 'desktop';
+document.documentElement.dataset.pack = pack; document.documentElement.lang = lang; document.body.className = device;
+const T = {
+  ko: { title:'야간 라인', sub:'자바 공장 · 3번 베이', clock:'교대 남은 시간', quota:'주문', energy:'에너지', size:'코드 줄', target:'목표',
+    foreman:'윤 반장', say:'트럭 기사가 기다려요. 마지막 칸까지 다 실어야 출발합니다.',
+    failH:'6번 줄에서 멈춤 — 팔이 라인 끝에 부딪혔어요', failB:'<code>bays[6]</code>을 집으려 했어요. 이 라인의 칸은 <code>bays[0]</code>부터 <code>bays[5]</code>까지예요.<br><code>ArrayIndexOutOfBoundsException</code>',
+    code:'코드', blocks:'블록', lines:'6줄 · 실행 41걸음', run:'▶ 실행', step:'⏭ 한 줄씩', rewind:'⟲ 되감기', shelf:'설계도 선반 — 만든 메서드는 다음 베이에서 다시 씁니다',
+    drop:'여기에 블록을 놓으세요', pal:'블록 선반', dock:'출고장', truck:'야간 트럭', stop:'라인 끝', lang:'English' },
+  en: { title:'Night Shift Line', sub:'Java depot · Bay 3', clock:'Shift left', quota:'Orders', energy:'Energy', size:'Lines', target:'target',
+    foreman:'Foreman Yun', say:'The driver is waiting. Load every bay before the truck can leave.',
+    failH:'Stopped at line 6 — the arm hit the end of the line', failB:'It tried to pick <code>bays[6]</code>. This line only has <code>bays[0]</code> to <code>bays[5]</code>.<br><code>ArrayIndexOutOfBoundsException</code>',
+    code:'Code', blocks:'Blocks', lines:'6 lines · 41 steps', run:'▶ Run', step:'⏭ Step', rewind:'⟲ Rewind', shelf:'Blueprint shelf — methods you write come back in later bays',
+    drop:'Drop a block here', pal:'Block shelf', dock:'Dock', truck:'Night truck', stop:'Line end', lang:'한국어' } }[lang];
+
+const hud = `<div class="hud"><div class="title">${T.title}<small>${T.sub}</small></div><div class="spacer"></div>
+  <div class="read"><b>02:14</b><span>${T.clock}</span></div>
+  <div class="read"><b>7 / 24</b><span>${T.quota}</span></div>
+  <div class="read"><div class="cells">${'<i class="on"></i>'.repeat(5)}${'<i></i>'.repeat(3)}</div><span>${T.energy} 5/8</span></div>
+  <div class="read"><b>6</b><span>${T.size} · ${T.target} 5</span></div>
+  <div class="lang">${T.lang}</div></div>`;
+
+function world(w, h) {
+  const bays = 6, x0 = w*0.09, bw = (w*0.64)/bays, by = h*(device === 'tablet' ? 0.50 : 0.62);
+  const crates = [1,1,0,1,1,1];
+  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
+  // floor grid
+  for (let x = 0; x < w; x += 40) s += `<line x1="${x}" y1="${h*0.45}" x2="${x - 60}" y2="${h}" stroke="var(--ground)" stroke-width="1" opacity=".35"/>`;
+  s += `<rect x="0" y="${h*0.45}" width="${w}" height="1" fill="var(--ground)"/>`;
+  // dock + truck
+  const dx = x0 + bw*bays + 62;
+  s += `<rect x="${dx}" y="${by-90}" width="${w-dx-14}" height="150" rx="6" fill="var(--surface)" stroke="var(--mid)"/>`;
+  s += `<rect x="${dx+12}" y="${by-70}" width="${w-dx-40}" height="80" rx="4" fill="var(--night)" stroke="var(--accent)" stroke-dasharray="5 4"/>`;
+  s += `<text x="${dx+14}" y="${by+46}" font-family="var(--ui)" font-size="13" fill="var(--mid)">${T.truck}</text>`;
+  s += `<text x="${dx+14}" y="${by-100}" font-family="var(--ui)" font-size="13" fill="var(--mid)">${T.dock}</text>`;
+  for (let i = 0; i < 5; i++) s += `<rect x="${dx+16+(i%3)*28}" y="${by-40-Math.floor(i/3)*26}" width="24" height="24" rx="3" fill="var(--crate)" stroke="var(--crate-edge)" stroke-width="2"/>`;
+  // belt
+  s += `<rect x="${x0-20}" y="${by}" width="${bw*bays+40}" height="22" rx="11" fill="var(--belt)"/>`;
+  for (let x = x0-6; x < x0 + bw*bays + 14; x += 18) s += `<line x1="${x}" y1="${by+5}" x2="${x+8}" y2="${by+17}" stroke="var(--sky)" stroke-width="2" opacity=".5"/>`;
+  // line end stop with sparks
+  const ex = x0 + bw*bays + 26;
+  s += `<rect x="${ex}" y="${by-58}" width="12" height="80" rx="3" fill="var(--danger)" style="filter:var(--glow-warm)"/>`;
+  s += `<text x="${ex+16}" y="${by+46}" text-anchor="end" font-family="var(--ui)" font-size="12" fill="var(--danger)">${T.stop}</text>`;
+  for (const [a,l] of [[-50,18],[-20,24],[10,20],[35,14],[-75,12]]) {
+    const r = a*Math.PI/180, cx = ex-2, cy = by-46;
+    s += `<line x1="${cx}" y1="${cy}" x2="${cx-Math.cos(r)*l}" y2="${cy+Math.sin(r)*l}" stroke="var(--danger)" stroke-width="2.5" stroke-linecap="round"/>`;
+  }
+  // bays
+  for (let i = 0; i < bays; i++) {
+    const cx = x0 + bw*i + bw/2;
+    s += `<text x="${cx}" y="${by+46}" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="var(--mid)">[${i}]</text>`;
+    if (crates[i]) {
+      const done = true;
+      s += `<rect x="${cx-24}" y="${by-46}" width="48" height="46" rx="4" fill="var(--crate)" stroke="${done ? 'var(--success)' : 'var(--crate-edge)'}" stroke-width="2.5" ${done ? 'opacity=".5"' : ''}/>`;
+      s += `<line x1="${cx-24}" y1="${by-30}" x2="${cx+24}" y2="${by-30}" stroke="var(--crate-edge)" stroke-width="1.5" opacity=".7"/>`;
+      if (done) s += `<path d="M${cx-9} ${by-18} l6 6 l12 -14" fill="none" stroke="var(--success)" stroke-width="3"/>`;
+    } else {
+      s += `<rect x="${cx-24}" y="${by-46}" width="48" height="46" rx="4" fill="none" stroke="var(--mid)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+      s += `<text x="${cx}" y="${by-17}" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="var(--mid)">null</text>`;
+    }
+  }
+  // gantry rail
+  s += `<rect x="${x0-20}" y="${h*0.22}" width="${bw*bays+70}" height="10" rx="5" fill="var(--ground)" stroke="var(--mid)"/>`;
+  // robot arm at index 6 (past end) hitting stop
+  const ax = ex - 26;
+  s += `<g style="filter:var(--glow)">`;
+  s += `<rect x="${ax-26}" y="${h*0.22-16}" width="52" height="40" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/>`;
+  s += `<circle cx="${ax}" cy="${h*0.22+4}" r="6" fill="var(--danger)"/>`;
+  s += `<line x1="${ax}" y1="${h*0.22+24}" x2="${ax}" y2="${by-82}" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>`;
+  s += `<path d="M${ax-18} ${by-62} L${ax-18} ${by-82} L${ax+18} ${by-82} L${ax+18} ${by-62}" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round"/>`;
+  s += `</g>`;
+  s += `<text x="${ax}" y="${h*0.22-26}" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" fill="var(--accent)">R-3 · i = 6</text>`;
+  s += `</svg>`;
+  return s;
+}
+const foreman = `<div class="foreman"><div class="monitor"><svg viewBox="0 0 64 64"><rect width="64" height="64" fill="var(--surface)"/>
+  <circle cx="32" cy="26" r="13" fill="var(--mid)"/><rect x="14" y="44" width="36" height="22" rx="10" fill="var(--mid)"/>
+  <rect x="18" y="16" width="28" height="7" rx="3" fill="var(--danger)"/><circle cx="27" cy="27" r="2" fill="var(--night)"/><circle cx="37" cy="27" r="2" fill="var(--night)"/></svg></div>
+  <div class="bubble"><b>${T.foreman}</b>${T.say}</div></div>`;
+const fail = `<div class="fail"><div class="h">${T.failH}</div>${T.failB}</div>`;
+
+const code = [
+  ['<span class="k">void</span> work(<span class="t">Crate</span>[] bays) {',''],
+  ['    <span class="k">for</span> (<span class="k">int</span> i = <span class="nu">0</span>; i <= bays.length; i++) {',''],
+  ['        <span class="k">if</span> (bays[i] == <span class="k">null</span>) <span class="k">continue</span>;',''],
+  ['        arm.pick(bays[i]);',''],
+  ['        arm.drop(dock);',''],
+  ['    }',''],
+  ['}',''] ];
+// failing access is bays[i] in the null check, line 3 in the method; displayed numbering starts at 4 under a header
+const header = [['<span class="c">// 3번 베이: 모든 상자를 출고장으로</span>',''], ['<span class="k">class</span> <span class="t">Bay3Robot</span> <span class="k">extends</span> <span class="t">Robot</span> {',''], ['',''] ];
+if (lang === 'en') header[0][0] = '<span class="c">// Bay 3: send every crate to the dock</span>';
+function codePanel() {
+  const all = header.concat(code.map(([l]) => ['    ' + l, ''])).concat([['}','']]);
+  const rows = all.map(([l], i) => {
+    const n = i + 1, cur = n === 6;
+    const html = cur ? l.replace('bays[i]', '<span class="err">bays[i]</span>') : l;
+    return `<div class="ln${cur ? ' cur' : ''}"><span class="n">${n}</span><span class="src">${html}</span></div>`;
+  }).join('');
+  return `<div class="side"><div class="panel" style="flex:1"><div class="tabs"><div class="tab on">${T.code}</div><div class="tab">${T.blocks}</div><div class="meta">${T.lines}</div></div>
+    <div class="code">${rows}</div>
+    <div class="controls"><div class="btn primary">${T.run}</div><div class="btn">${T.step}</div><div class="btn">${T.rewind}</div></div></div>
+    <div class="panel shelf"><div class="h">${T.shelf}</div><div class="chips"><span class="chip">sendAll(bays)</span><span class="chip">count(bays)</span><span class="chip">record Crate(String label, int kg)</span><span class="chip lock">sealed interface Load</span></div></div></div>`;
+}
+function blockPanel() {
+  const b = (txt, cls='') => `<div class="blk ${cls}"><span class="grip">⋮⋮</span><span class="src">${txt}</span></div>`;
+  return `<div class="blocks">
+    <div class="panel"><div class="tabs"><div class="tab">${T.code}</div><div class="tab on">${T.blocks}</div><div class="meta">${T.lines}</div></div>
+      <div class="prog">
+        ${b('<span class="k">for</span> (<span class="k">int</span> i = <span class="nu">0</span>; i <= bays.length; i++)', 'loop')}
+        ${b('<span class="k">if</span> (<span class="err">bays[i]</span> == <span class="k">null</span>) <span class="k">continue</span>;', 'in cur')}
+        ${b('arm.pick(bays[i]);', 'in')}
+        ${b('arm.drop(dock);', 'in')}
+        <div class="blk slot in">${T.drop}</div>
+      </div></div>
+    <div class="panel"><div class="tabs"><div class="tab on">${T.pal}</div></div>
+      <div class="palette">
+        ${b('<span class="k">for</span> (<span class="t">Crate</span> c : bays)')}
+        ${b('<span class="k">while</span> (arm.hasNext())')}
+        ${b('sendAll(bays);')}
+        <div class="tctl"><div class="btn primary">${T.run}</div><div class="btn">${T.step}</div><div class="btn">⟲</div></div>
+      </div></div></div>`;
+}
+const W = innerWidth, H = innerHeight;
+const app = document.getElementById('app');
+if (device === 'desktop') {
+  app.innerHTML = hud + `<div class="world">${world(W - 510 - 36, H - 56 - 36)}${foreman}${fail}</div>` + codePanel();
+} else {
+  app.innerHTML = hud + `<div class="world">${world(W - 24, H - 64 - 280 - 48)}${foreman}${fail}</div>` + blockPanel();
+}
+</script>
+</body>
+</html>

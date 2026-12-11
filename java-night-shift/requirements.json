@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Java 프로그래밍 언어 학습을 위한 게임 제작\n\n[clarify reply]\n1a\n2b\n3a, b\n4a\n5b a\n6a\n7b\n8a\nJavaJDK21 기준\n\n[options chosen]\n1a: A. 로봇 공장 (기본) — 실제 Java 코드로 공장 로봇을 프로그래밍하고 실행해서 로봇이 한 줄씩 움직이는 걸 지켜봅니다. 무한 루프를 쓰면 컨베이어가 멈추고, 범위를 하나 잘못 잡으면 상자가 떨어지고, 비어 있는 칸(null)을 잡으면 로봇이 허공을 잡습니다. 코드를 짧고 정확하게 짤수록 생산량이 올라갑니다.\n2b: B. 기초를 뗀 사람: 배열, 메서드, 클래스\n3a: A. 실제 Java 코드를 직접 타이핑 (기본)\n3b: B. 실제 Java 문장으로 된 블록을 조립\n4a: A. 한 판 10분 정도인 작은 완성 게임 (기본)\n5b: B. Neon Instrument: 어두운 화면에 네온 계기판\n5a: A. Flat Vector: 깔끔한 평면 그림 (기본)\n6a: A. 한국어를 먼저 보여 주고 영어로 바꿀 수 있게 (기본)\n7b: B. 태블릿 터치도 지원\n8a: A. 같은 작업을 더 짧은 코드로 정확하게 끝내기 (기본)",
+  "ruleSources": [
+    {
+      "id": "jls-se21",
+      "publisher": "Oracle",
+      "file": "design/sources.md",
+      "version": "Java SE 21 (JLS 21, JDK 21 API)",
+      "scope": "public",
+      "summary": "Java Language Specification, Java SE 21 Edition: array indexing and bounds (10.4, 15.10.4), integer division and remainder (15.17.2-3), int overflow (4.2.2), evaluation of method arguments by value (15.12.4.5), reference equality vs String.equals (15.21.3, JDK 21 API), null dereference (15.12.4.4), static vs instance fields (8.3.1.1), records (8.10), sealed classes (8.1.1.2) and pattern matching for switch (14.11.1, finalized in JDK 21 by JEP 441)."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "1a",
+      "text": "The core loop is a robot factory: the player writes Java code for factory robots, presses Run, and watches the robots execute it line by line on the production line. Mistakes show in the world: an infinite loop stalls the conveyor, an off-by-one index drops a crate, grabbing a null slot makes the arm close on air. Shorter correct code raises the shift's output.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "2b",
+      "text": "The game targets players past the basics: shift content exercises arrays, methods and classes, and assumes variables, conditionals and loops are already familiar (they are used, not taught).",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R3",
+      "source": "user",
+      "quote": "3a, b",
+      "text": "Both input modes edit the same Java program: typing real Java source, and assembling blocks that are real Java statements. The player can switch between them at any time without losing code.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R4",
+      "source": "user",
+      "quote": "4a",
+      "text": "A small complete game: one night shift takes about 10 minutes from the opening to an ending, with a clear result screen and a retry.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R5",
+      "source": "user",
+      "quote": "5b a",
+      "text": "The look is chosen from the Neon Instrument pack (first preference) with Flat Vector as the second option; the style checkpoint shows game-screen mock-ups in both and the owner's pick is applied to the build.",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R6",
+      "source": "user",
+      "quote": "6a",
+      "text": "The game opens in Korean and can switch to English in game (and with ?lang=en) without losing the run; all player-facing text is complete in both languages. Java source code stays in Java.",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R7",
+      "source": "user",
+      "quote": "7b",
+      "text": "Plays on a desktop browser with keyboard and mouse and on a tablet with touch: on touch screens the block mode is fully playable with tap and drag, with touch targets large enough for fingers.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R8",
+      "source": "user",
+      "quote": "8a",
+      "text": "The headless agent's skill is finishing the same orders with shorter correct code: a trained policy beats the random baseline on held-out seeds measured by orders completed correctly and by program size.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R9",
+      "source": "user",
+      "quote": "JavaJDK21 기준",
+      "text": "Code semantics follow Java SE 21 (JDK 21) for the supported subset, including records, sealed interfaces and pattern matching for switch; code that would not compile under JDK 21 is rejected with the compiler-style reason at its line.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R10",
+      "source": "domain",
+      "text": "Deciding rules come from JLS SE 21: array indices run 0..length-1 and an out-of-range index throws ArrayIndexOutOfBoundsException (the arm hits the line end); int division truncates toward zero; int arithmetic overflows silently; arguments pass by value, so a method can change an array's contents but not the caller's variable; == on Strings compares references while equals compares text; a static field is shared by every robot. Replacing any of these with arbitrary rules must break the winning strategy.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R11",
+      "source": "harness",
+      "assumed": true,
+      "text": "Domain boundary: the Java SE 21 language subset for arrays, methods, classes, records, sealed interfaces, enhanced for, switch expressions and patterns. Out of scope: generics beyond List<T> use, streams and lambdas, threads, file I/O, GUI and frameworks. Code runs in an in-game Java interpreter, not a JVM.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R12",
+      "source": "harness",
+      "assumed": true,
+      "text": "No lesson screens, glossary pop-ups or quizzes: the player learns from what the robots and the line do, and failures name the line and the Java rule in a short in-world note.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R13",
+      "source": "harness",
+      "assumed": true,
+      "text": "Art line: no image-generation tool or key is configured, so the build uses the chosen style pack's open asset family, falling back to art drawn in code; each step down is reported to the owner.",
+      "check": { "kind": "visual" }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "java-night-shift",
+  "title": "Night Shift Line",
+  "version": "0.1.0",
+  "engine": "plain",
+  "domain": "java-se-21",
+  "knowledgeGoal": "Write correct, compact Java SE 21 code (arrays, methods, classes, switch patterns) whose real semantics decide what factory robots do.",
+  "claims": { "knowledge": true, "agents": true },
+  "platforms": ["desktop"],
+  "i18n": { "locales": ["ko", "en"], "default": "ko", "dir": "game/i18n" },
+  "minutes": 10
+}
