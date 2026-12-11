@@ -1,6 +1,6 @@
 // A Japanese oden hot pot simmering on a portable gas stove. The steam puffs reuse the soft-disc recipe of the
 // fire effects and the bubble pops follow the potion's; the pot, broth and ingredients are drawn here.
-import { fit, hex, mix, clamp, rand, TAU, WHITE } from "../../core/index.js";
+import { fit, hex, mix, luma, clamp, rand, TAU } from "../../core/index.js";
 import { noiseFor, looped, soft, floorLight } from "./_lib.js";
 import { Layer } from "../pickups/_lib.js";
 
@@ -16,33 +16,36 @@ export const meta = {
   bg: "ground",
   options: {
     // the broth, dark to bright
-    palette: ["#2a1004", "#4e2208", "#7a3c10", "#a65e1a", "#c9842e", "#e2ab52", "#f4d28a", "#fff0c8"],
-    flame: ["#0c1450", "#1d3cc8", "#3f7cff", "#8fc8ff", "#e6f6ff"],
-    pot: ["#100809", "#1e110e", "#331d15", "#4c2c1d", "#6a4029", "#8e5a37", "#b88250"],
+    palette: ["#73326A", "#A34474", "#C7506B", "#E3755F", "#ED9E70", "#FCC88D", "#FFD7A3", "#FFEFC9"],
+    flame: ["#223D54", "#2E5C6B", "#36777A", "#50AB76", "#F0EBA8"],
+    pot: ["#1F2E52", "#223D54", "#2E5C6B", "#36777A", "#50AB76", "#69C976", "#A0DE85"],
     seed: 2,
   },
 };
 
 const D = meta.duration;
+// every color below comes from one 19-color palette, purples through peach and cream to greens and navy
+const PX = ["#3A224F", "#4E2557", "#73326A", "#A34474", "#C7506B", "#E3755F", "#ED9E70", "#FCC88D", "#FFD7A3", "#FFEFC9", "#F0EBA8", "#CFF291", "#A0DE85", "#69C976", "#50AB76", "#36777A", "#2E5C6B", "#223D54", "#1F2E52"].map(hex);
+const X = (...ix) => ix.map((i) => PX[i]);
 const NL = noiseFor(D);
 
 // the pot: a rim ellipse, an inner lip, the broth inside, and a foot below
 const RIM = { y: -40, rx: 38, ry: 13 }, LIP = { rx: 35, ry: 11.2 }, BROTH = { y: -38.5, rx: 34, ry: 10.6 };
 const FOOT = { y: -22, rx: 29, ry: 7.5 };
-const GLAZE = ["#4a3c30", "#7a6852", "#a8977a", "#d4c6a6", "#f0e8d2"].map(hex);
-const CLAY = ["#5a3e2a", "#7e5a3c", "#a07a52"].map(hex);
-const METAL = ["#121218", "#24262e", "#3c3f4a", "#5a5e6a", "#828896", "#b4bac6"].map(hex);
-const INKB = hex("#170a06"), STEAM = hex("#f2eee8"), RED = hex("#b8322a"), REDL = hex("#e05a40");
+const GLAZE = X(2, 5, 7, 8, 9);
+const CLAY = X(0, 1, 2);
+const METAL = X(0, 18, 17, 1, 2, 10);
+const INKB = PX[0], STEAM = PX[9], RED = PX[4], REDL = PX[6], WHITE = PX[9];
 
 // ingredients
-const DAIKON = ["#8a5a22", "#b88440", "#d8b06a", "#f0dca4", "#fff6da"].map(hex);
-const EGG = ["#4a2408", "#7e4416", "#a86426", "#cc8c44", "#f0c888"].map(hex);
-const CHIKU = ["#3e1a06", "#7a3a10", "#a85a22", "#f0e0bc", "#fffaec"].map(hex);
-const KONNYAKU = ["#231c26", "#3a3040", "#55485a", "#76687a", "#9a8c9c"].map(hex);
-const AGE = ["#7a4210", "#b0701e", "#dc9c3c", "#f4c86a", "#fbefd2"].map(hex);
-const KOMBU = ["#0a140e", "#172a1c", "#264030", "#3c5c44", "#5c806a"].map(hex);
-const BALL = ["#3a2820", "#5a4232", "#7c604a", "#a08266"].map(hex);
-const STICK = ["#6a5030", "#b8955a", "#e2c68a"].map(hex);
+const DAIKON = X(4, 6, 7, 8, 9);
+const EGG = X(1, 3, 4, 5, 7);
+const CHIKU = X(1, 3, 4, 8, 9);
+const KONNYAKU = X(0, 1, 2, 16, 15);
+const AGE = X(3, 4, 6, 7, 9);
+const KOMBU = X(18, 17, 16, 15, 14);
+const BALL = X(0, 1, 2, 3);
+const STICK = X(5, 7, 9);
 
 const POT_L = new Layer(96, 46), L = new Layer(40, 40);
 const ell = (x, y, cy, rx, ry) => ((x / rx) ** 2 + ((y - cy) / ry) ** 2);
@@ -71,7 +74,7 @@ function stove(p, t) {
     if ((Math.abs(ax - gx) < 0.5 && y > gyB && y < gyF) || ((yy === gyB || yy === gyF) && ax < gx)) return METAL[2];
     // brushed streaks, and the light sliding across the plate from the back left
     const lit = x < -W * 0.45 + (y - B0) * 1.2 ? 1 : 0;
-    if (rand(Math.floor(x / 7), yy, 51) < 0.1) return METAL[3 + lit + 1 > 5 ? 5 : 3 + lit + 1];
+    if (rand(Math.floor(x / 7), yy, 51) < 0.1) return METAL[lit ? 3 : 4];
     return METAL[3 + lit];
   });
   // the front face below the plate, in shadow
@@ -152,8 +155,8 @@ function potBody(P, S) {
       if (v > 0.86) return CLAY[nx < -0.4 ? 2 : nx > 0.5 ? 0 : 1];
       // a lip of glaze dripping just under the rim
       if (v < 0.16 + 0.05 * Math.sin(x * 0.9) && nx > -0.95) return v < 0.08 ? P[1] : P[2];
-      let s = 3.4 - nx * 2.2 - v * 1.6;
-      if (nx < -0.52 && nx > -0.64 && v > 0.22 && v < 0.62) s += 2; // the long highlight down the belly
+      let s = 2.8 - nx * 2 - v * 1.6;
+      if (nx < -0.52 && nx > -0.64 && v > 0.22 && v < 0.62) s += 1.5; // the long highlight down the belly
       if (h < 0.06) s -= 1; // speckles in the glaze
       return P[clamp(Math.round(s), 0, 6)];
     }
@@ -214,8 +217,8 @@ function piece(p, C, x, y, wl, shape) {
   L.fill(ox - 20, oy - 20, ox + 19, oy + 19, (px, py) => {
     const dx = px - ox - 0.5, dy = py - oy - 0.5, c = shape(dx, dy);
     if (!c) return 0;
-    if (dy > wl + 0.5) return inBroth(px, py) ? mix(c, C[2], 0.75) : 0;
-    if (dy > wl - 0.5) return inBroth(px, py) ? mix(c, C[5], 0.5) : c;
+    if (dy > wl + 0.5) return inBroth(px, py) ? (luma(c) > 0.55 ? C[3] : C[2]) : 0;
+    if (dy > wl - 0.5) return inBroth(px, py) ? C[5] : c;
     return c;
   });
   L.outline((ix, iy) => (iy - oy > wl ? (inBroth(ix + 0.5, iy + 0.5) ? C[1] : 0) : INKB)).draw(p);
@@ -395,7 +398,7 @@ export function draw(p, t, o) {
   for (let y = -26; y <= -8; y++)
     for (let x = -36; x <= 36; x++) {
       const d = ell(x + 0.5, y + 0.5, BURN.y - 1, 33, 33 * TILT);
-      if (d < 1 && d > ell(x + 0.5, y + 0.5, BURN.y, BURN.rx + 7, BURN.ry + 2.4) * 0 + 0.0) p.blend(x, y, INKB, 0.45 * (1 - d * d));
+      if (d < 1) p.dot(x, y, INKB, 0.5 * (1 - d * d));
     }
   flames(p, t, F, S, false);
   flames(p, t, F, S, true);
