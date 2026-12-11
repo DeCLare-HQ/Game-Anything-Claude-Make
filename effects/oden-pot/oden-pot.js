@@ -50,33 +50,63 @@ const inBroth = (x, y) => ell(x, y, BROTH.y, BROTH.rx, BROTH.ry) <= 1 && ell(x, 
 
 // --- the stove ------------------------------------------------------------------------------------------------
 
+// The stove is seen from the same height as the pot: its top plate lies on the floor plane, foreshortened by the
+// same ratio as the pot's ellipses (ry / rx = TILT), with the front face below it.
+const TILT = RIM.ry / RIM.rx, ST = { x: 48, front: -9, back: -9 - Math.round(48 * TILT) }, BURN = { y: -16, rx: 16, ry: 16 * TILT };
+
 function stove(p, t) {
-  // the top plate, seen a little from above, then the front panel
-  p.shade(-46, -16, 46, 0, (x, y) => {
-    const yy = Math.floor(y);
-    if (yy < -15 || yy > -1) return;
-    const half = yy <= -11 ? 40 + (yy + 15) : 44;
-    if (Math.abs(x) > half) return;
-    if (Math.abs(x) > half - 1 || yy === -15 || yy === -1) return METAL[0];
-    if (yy <= -11) return yy === -14 ? METAL[4] : x < -30 && yy === -13 ? METAL[5] : METAL[3];
-    if (yy === -10) return METAL[1];
-    return yy === -2 ? METAL[1] : x < -36 ? METAL[3] : METAL[2];
+  const { x: W, front: F0, back: B0 } = ST;
+  // the top plate: a rounded rectangle on the floor plane, brushed metal catching the light from the upper left
+  p.shade(-W, B0, W, F0, (x, y) => {
+    const yy = Math.floor(y), ax = Math.abs(x);
+    const cr = 4, ex = W - cr, eyB = B0 + cr * TILT * 1.6, eyF = F0 - cr * TILT * 1.6;
+    if (ax > ex && (y < eyB || y > eyF)) {
+      const cy = y < eyB ? eyB : eyF;
+      if (((ax - ex) / cr) ** 2 + ((y - cy) / (cr * TILT * 1.6)) ** 2 > 1) return;
+    }
+    if (ax > W - 1 || yy === B0) return x < 0 && yy !== B0 ? METAL[3] : METAL[1];
+    if (yy === F0 - 1) return METAL[5];
+    // a pressed groove running round the plate, inset from the edge
+    const gx = W - 5, gyB = B0 + 2, gyF = F0 - 3;
+    if ((Math.abs(ax - gx) < 0.5 && y > gyB && y < gyF) || ((yy === gyB || yy === gyF) && ax < gx)) return METAL[2];
+    // brushed streaks, and the light sliding across the plate from the back left
+    const lit = x < -W * 0.45 + (y - B0) * 1.2 ? 1 : 0;
+    if (rand(Math.floor(x / 7), yy, 51) < 0.1) return METAL[3 + lit + 1 > 5 ? 5 : 3 + lit + 1];
+    return METAL[3 + lit];
   });
-  // the burner bowl in the middle of the plate
-  p.ellipse(0, -12.5, 20, 3.2, (x, y) => (ell(x, y, -12.5, 20, 3.2) > 0.6 ? METAL[0] : METAL[1]));
-  // a label panel on the left and the knob on the right
-  p.rect(-37, -8, 16, 5, METAL[1]);
-  p.rect(-36, -7, 14, 1, RED);
-  p.rect(-36, -5, 9, 1, METAL[3]);
-  p.px(-25, -5, REDL);
-  p.ellipse(32, -5.5, 3.2, 3.2, (x, y) => ((x - 32) ** 2 + (y + 5.5) ** 2 > 7 ? METAL[0] : x < 32 && y < -5.5 ? METAL[5] : METAL[3]));
-  p.px(32, -8, METAL[0]);
-  p.px(32, -7, METAL[0]);
-  // little rubber feet
-  p.rect(-42, -1, 5, 1, METAL[0]);
-  p.rect(37, -1, 5, 1, METAL[0]);
-  // the trivet prongs the pot sits on
-  for (const x of [-25, 24]) p.rect(x, -17, 2, 3, METAL[3]), p.px(x, -17, METAL[5]);
+  // the front face below the plate, in shadow
+  p.shade(-W, F0, W, 0, (x, y) => {
+    const yy = Math.floor(y), ax = Math.abs(x);
+    if (yy < F0 || yy > -1 || ax > W - (yy === -1 ? 1 : 0)) return;
+    if (ax > W - 1 || yy === -1) return METAL[0];
+    if (yy === F0) return METAL[1];
+    return yy === -2 ? METAL[1] : x < -W + 4 ? METAL[3] : METAL[2];
+  });
+  // the label panel and the knob on the front face
+  p.rect(-40, -7, 16, 5, METAL[1]);
+  p.rect(-39, -6, 14, 1, RED);
+  p.rect(-39, -4, 9, 1, METAL[3]);
+  p.px(-28, -4, REDL);
+  p.ellipse(36, -4.5, 3.2, 3.2, (x, y) => ((x - 36) ** 2 + (y + 4.5) ** 2 > 7 ? METAL[0] : x < 36 && y < -4.5 ? METAL[5] : METAL[3]));
+  p.px(36, -7, METAL[0]);
+  p.px(36, -6, METAL[0]);
+  p.rect(-45, 0, 5, 1, METAL[0]);
+  p.rect(40, 0, 5, 1, METAL[0]);
+  // the burner well, a dark dish sunk in the plate, with the burner cap in its middle
+  p.ellipse(0, BURN.y, BURN.rx + 7, BURN.ry + 2.4, (x, y) => {
+    const d = ell(x, y, BURN.y, BURN.rx + 7, BURN.ry + 2.4);
+    return d > 0.82 ? (y < BURN.y ? METAL[1] : METAL[5]) : y < BURN.y ? METAL[0] : METAL[1];
+  });
+  p.ellipse(0, BURN.y, BURN.rx, BURN.ry, (x, y) => (ell(x, y, BURN.y, BURN.rx, BURN.ry) > 0.7 ? METAL[2] : METAL[0]));
+  p.ellipse(0, BURN.y - 0.5, 6, 6 * TILT, (x, y) => (y < BURN.y - 1 ? METAL[4] : METAL[3]));
+  // the grate: four arms on the plate, each rising to a tooth the pot rests on
+  for (const a of [0.55, Math.PI - 0.55, Math.PI + 0.55, -0.55]) {
+    const c = Math.cos(a), sn = Math.sin(a);
+    const x0 = c * (BURN.rx + 2), y0 = BURN.y + sn * (BURN.ry + 2) * 1.05, x1 = c * (BURN.rx + 8), y1 = BURN.y + sn * (BURN.ry + 4.5);
+    p.line(x0, y0 - 3, x1, y1, METAL[0]);
+    p.line(x0, y0 - 4, x1, y1 - 1, METAL[3]);
+    p.px(x0, y0 - 4, METAL[5]);
+  }
 }
 
 // a ring of little blue tongues round the burner, the near ones showing under the pot, the side ones licking up it
@@ -85,7 +115,7 @@ function flames(p, t, F, S, front) {
   for (let i = 0; i < n; i++) {
     const a = (i / n) * TAU + 0.1, sn = Math.sin(a);
     if (front !== sn > 0) continue;
-    const x = Math.round(18 * Math.cos(a)), by = Math.round(-12.5 + 3 * sn);
+    const x = Math.round(BURN.rx * Math.cos(a)), by = Math.round(BURN.y + BURN.ry * sn);
     const fl = 0.75 + 0.25 * NL(t, 9, S + i) + 0.15 * NL(t, 21, S + 40 + i);
     const side = Math.abs(Math.cos(a));
     const h = Math.max(2, Math.round((3 + 3 * side) * fl));
@@ -361,6 +391,12 @@ export function draw(p, t, o) {
   // a warm and a blue pool on the floor, the stove, the far flames
   floorLight(p, 0, 0.5, 60, 9, F[2], 0.16 * fl);
   stove(p, t);
+  // the pot's shadow on the plate round the burner
+  for (let y = -26; y <= -8; y++)
+    for (let x = -36; x <= 36; x++) {
+      const d = ell(x + 0.5, y + 0.5, BURN.y - 1, 33, 33 * TILT);
+      if (d < 1 && d > ell(x + 0.5, y + 0.5, BURN.y, BURN.rx + 7, BURN.ry + 2.4) * 0 + 0.0) p.blend(x, y, INKB, 0.45 * (1 - d * d));
+    }
   flames(p, t, F, S, false);
   flames(p, t, F, S, true);
 
