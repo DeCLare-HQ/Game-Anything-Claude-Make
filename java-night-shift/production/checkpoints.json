@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "game": "java-night-shift",
+  "decisions": [
+    {
+      "stage": "target",
+      "source": "production/evidence/target-set-neon.json",
+      "revision": "b27c989adb335b5d94bd494d6681abab396e8ae12bc3e921c00da02550814317",
+      "verdict": "approve",
+      "note": "A",
+      "at": "2026-12-11T05:27:10.378Z",
+      "views": [
+        {
+          "locale": "ko",
+          "width": 1280,
+          "height": 800,
+          "path": "production/evidence/style-neon-desktop-ko.png",
+          "name": "target-1280x800-ko.png",
+          "sha256": "9f63accb94255e9c075438f9f93b38ea0757f39a2d48f9aeacb88cdf734fcfc0"
+        },
+        {
+          "locale": "en",
+          "width": 1280,
+          "height": 800,
+          "path": "production/evidence/style-neon-desktop-en.png",
+          "name": "target-1280x800-en.png",
+          "sha256": "1836a8a68c0c16d362a9e2e33d374b719d92895d78ed01416545360c91a5c16a"
+        }
+      ]
+    }
+  ]
+}

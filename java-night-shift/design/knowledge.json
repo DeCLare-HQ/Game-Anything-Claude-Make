@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "goal": "Write correct, compact Java SE 21 code whose real semantics decide what factory robots do.",
+ "player": "Players who know variables, conditionals and loops and are learning arrays, methods and classes.",
+ "rules": [
+  {
+   "id": "K1",
+   "kind": "skill",
+   "statement": "Array indices run from 0 to length-1; a loop over an array stops before length (or uses the enhanced for).",
+   "misconception": "Looping with i <= length: the last pass reads bays[length] and throws ArrayIndexOutOfBoundsException, stopping the line.",
+   "source": "JLS 21 §10.4 and §15.10.4",
+   "sourceId": "jls-se21",
+   "section": "10.4 Array Access; 15.10.4 Run-Time Evaluation of Array Access",
+   "accuracy": "exact",
+   "boundary": "real",
+   "verification": "Seed 1, bay 1: b-for-le, b-skip-i, b-ship-i, b-close, run stops with aioobe at index 4; replacing b-for-le with b-for-lt clears the practice crates.",
+   "dependsOn": []
+  },
+  {
+   "id": "K2",
+   "kind": "skill",
+   "statement": "An array of references can hold null; using a null reference throws NullPointerException, so null slots must be tested before use.",
+   "misconception": "Shipping every slot without checking: arm.ship(null) dereferences null and the arm closes on air.",
+   "source": "JLS 21 §15.12.4.4 and §15.11.1",
+   "sourceId": "jls-se21",
+   "section": "Null references in method invocation and field access",
+   "accuracy": "exact",
+   "boundary": "real",
+   "verification": "Seed 1, bay 1: b-for-each, b-ship-c, b-close, run stops with npeShip on slot 2; adding b-skip-c clears the bay.",
+   "dependsOn": [
+    "K1"
+   ]
+  },
+  {
+   "id": "K3",
+   "kind": "skill",
+   "statement": "int division truncates toward zero; covering a load needs (load + cap - 1) / cap crates, or a remainder check with %.",
+   "misconception": "Using load / cap: the remainder is dropped and cargo stays on the belt whenever load is not a multiple of cap.",
+   "source": "JLS 21 §15.17.2 and §15.17.3",
+   "sourceId": "jls-se21",
+   "section": "Division Operator / and Remainder Operator %",
+   "accuracy": "exact",
+   "boundary": "real",
+   "verification": "Bay 2: b-div, b-order, run passes practice 40/10 and fails a truck order with a remainder; b-ceil, b-order clears every order.",
+   "dependsOn": []
+  },
+  {
+   "id": "K4",
+   "kind": "skill",
+   "statement": "Code must handle any input of the declared type, not only the visible example: index with a loop variable, not fixed numbers.",
+   "misconception": "Hard-coding bays[0], bays[1], bays[3] from the practice crates: the night truck brings other lengths and null positions.",
+   "source": "JLS 21 §10.7 Array Members (length) applied to varying inputs",
+   "sourceId": "jls-se21",
+   "section": "10.7 length is a property of each array instance",
+   "accuracy": "simplified",
+   "boundary": "real",
+   "boundaryNote": "Generalising from a test case is a programming practice, illustrated with the JLS length member.",
+   "verification": "Seed 1, bay 1: b-ship-0, b-ship-1, b-ship-3, run passes practice and fails on a night truck order.",
+   "dependsOn": [
+    "K1",
+    "K2"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "beats": [
+  {
+   "id": "bay-ship",
+   "kind": "teach",
+   "intendedDifficulty": 1,
+   "newConcepts": [
+    "array bounds",
+    "null slots",
+    "generalising beyond the practice case"
+   ],
+   "rules": [
+    "K1",
+    "K2",
+    "K4"
+   ],
+   "goal": "Ship every crate from bays of any length with null slots."
+  },
+  {
+   "id": "bay-split",
+   "kind": "practise",
+   "intendedDifficulty": 2,
+   "newConcepts": [
+    "int division and remainder"
+   ],
+   "rules": [
+    "K3"
+   ],
+   "goal": "Order exactly enough crates for any load."
+  },
+  {
+   "id": "ending",
+   "kind": "climax",
+   "intendedDifficulty": 2,
+   "newConcepts": [],
+   "rules": [
+    "K1",
+    "K2",
+    "K3",
+    "K4"
+   ],
+   "goal": "Finish the shift with compact, correct code."
+  }
+ ]
+}

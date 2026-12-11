@@ -5,8 +5,347 @@
   "engine": "plain",
   "domain": "java-se-21",
   "knowledgeGoal": "Write correct, compact Java SE 21 code (arrays, methods, classes, switch patterns) whose real semantics decide what factory robots do.",
-  "claims": { "knowledge": true, "agents": true },
-  "platforms": ["desktop"],
-  "i18n": { "locales": ["ko", "en"], "default": "ko", "dir": "game/i18n" },
-  "minutes": 10
+  "claims": {
+    "knowledge": true,
+    "agents": true
+  },
+  "platforms": [
+    "desktop"
+  ],
+  "i18n": {
+    "locales": [
+      "ko",
+      "en"
+    ],
+    "default": "ko",
+    "dir": "game/i18n"
+  },
+  "minutes": 10,
+  "tagline": "Program the night-shift robots in real Java; the language rules decide what ships.",
+  "genre": "automation programming puzzle",
+  "entry": "game/index.html",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "required": [
+        "bay",
+        "bays",
+        "minutes",
+        "mode",
+        "program",
+        "size",
+        "open",
+        "practice",
+        "last",
+        "cleared",
+        "pieces",
+        "compiles",
+        "practiceOk",
+        "loops",
+        "guards",
+        "calls",
+        "decls"
+      ],
+      "properties": {
+        "bay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "bays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "minutes": {
+          "type": "integer"
+        },
+        "mode": {
+          "enum": [
+            "blocks",
+            "text"
+          ]
+        },
+        "program": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "open": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "practice": {
+          "type": "object",
+          "properties": {
+            "slots": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "load": {
+              "type": "integer"
+            },
+            "cap": {
+              "type": "integer"
+            }
+          }
+        },
+        "last": {
+          "type": "object",
+          "properties": {
+            "ran": {
+              "type": "boolean"
+            },
+            "ok": {
+              "type": "boolean"
+            },
+            "compile": {
+              "type": "boolean"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "why": {
+              "type": "string"
+            }
+          }
+        },
+        "cleared": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "pieces": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "compiles": {
+          "type": "boolean"
+        },
+        "practiceOk": {
+          "type": "boolean"
+        },
+        "loops": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "guards": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "decls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        }
+      }
+    },
+    "actionSpace": {
+      "b-for-lt": {},
+      "b-for-le": {},
+      "b-for-each": {},
+      "b-skip-i": {},
+      "b-skip-c": {},
+      "b-ship-i": {},
+      "b-ship-c": {},
+      "b-ship-0": {},
+      "b-ship-1": {},
+      "b-ship-3": {},
+      "b-div": {},
+      "b-ceil": {},
+      "b-rem": {},
+      "b-plus1": {},
+      "b-order": {},
+      "b-order-div": {},
+      "b-close": {},
+      "t-int": {},
+      "t-Crate": {},
+      "t-for": {},
+      "t-if": {},
+      "t-else": {},
+      "t-while": {},
+      "t-null": {},
+      "t-true": {},
+      "t-false": {},
+      "t-continue": {},
+      "t-break": {},
+      "t-lp": {},
+      "t-rp": {},
+      "t-lb": {},
+      "t-rb": {},
+      "t-ls": {},
+      "t-rs": {},
+      "t-semi": {},
+      "t-comma": {},
+      "t-dot": {},
+      "t-colon": {},
+      "t-assign": {},
+      "t-eq": {},
+      "t-ne": {},
+      "t-lt": {},
+      "t-le": {},
+      "t-gt": {},
+      "t-ge": {},
+      "t-plus": {},
+      "t-minus": {},
+      "t-mul": {},
+      "t-div": {},
+      "t-mod": {},
+      "t-inc": {},
+      "t-dec": {},
+      "t-pluseq": {},
+      "t-minuseq": {},
+      "t-and": {},
+      "t-or": {},
+      "t-not": {},
+      "t-bays": {},
+      "t-length": {},
+      "t-arm": {},
+      "t-ship": {},
+      "t-load": {},
+      "t-cap": {},
+      "t-order": {},
+      "t-i": {},
+      "t-j": {},
+      "t-c": {},
+      "t-k": {},
+      "t-boxes": {},
+      "t-count": {},
+      "t-num0": {},
+      "t-num1": {},
+      "t-num2": {},
+      "t-num3": {},
+      "t-num4": {},
+      "t-num5": {},
+      "t-num6": {},
+      "t-num7": {},
+      "t-num8": {},
+      "t-num9": {},
+      "t-num10": {},
+      "t-num11": {},
+      "t-num12": {},
+      "undo": {},
+      "clear": {},
+      "run": {},
+      "mode-text": {},
+      "mode-blocks": {},
+      "wait": {}
+    },
+    "tasks": {
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 600000,
+          "to": 699999
+        }
+      },
+      "difficulties": [
+        1,
+        2,
+        3
+      ],
+      "defaultDifficulty": 1
+    },
+    "capabilities": [
+      {
+        "id": "compact-correct-code",
+        "description": "Finish or write Java that ships every order correctly on unseen night-truck loads, with as few tokens as possible, before the shift clock runs out. Difficulty 1 starts from a nearly finished program, 2 from a started one, 3 from an empty terminal with decoy statements and typing.",
+        "eval": {
+          "split": "heldout",
+          "difficulties": [
+            1,
+            2,
+            3
+          ],
+          "metrics": [
+            "success",
+            "score",
+            "size"
+          ]
+        },
+        "leakCheck": "Vary the hidden night-truck orders (crate counts, null slots, loads) while keeping the practice case and the program fixed."
+      }
+    ]
+  },
+  "style": {
+    "pack": "neon-instrument"
+  },
+  "art": {
+    "line": "open"
+  },
+  "look": {
+    "dimension": "2d",
+    "style": "neon-vector",
+    "stylisation": "A matte console, fine traces and bright signals confined to the working part.",
+    "palette": [
+      "#090f16",
+      "#172431",
+      "#eef6ee",
+      "#82e0d7",
+      "#0c2225",
+      "#ffc58a",
+      "#b3e8a6",
+      "#748c9f",
+      "#0b141d",
+      "#2d4352"
+    ],
+    "camera": "Face-on console with a central storage dial, two lateral ports and a lower feed.",
+    "conceit": "Neon Instrument"
+  },
+  "workflow": "puzzle",
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 40,
+    "idleEpisodes": 6,
+    "maxSteps": 1000,
+    "minWinSteps": 6,
+    "rollouts": 4,
+    "rolloutDepth": 24
+  },
+  "notext": {
+    "textDriven": true
+  },
+  "life": {
+    "cast": "solo",
+    "dialogue": "barks",
+    "depth": "flat"
+  },
+  "ux": {
+    "consequences": "reaction",
+    "numericMeters": false,
+    "turnLimits": false
+  }
 }

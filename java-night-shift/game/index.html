@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="title"></title>
+<link rel="stylesheet" href="style-pack/entry.css" data-ga-style>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- The depot fills the screen. The robot's control terminal is a console standing in the depot:
+     the code it shows is the mechanic, so it lives inside the world wrapper. -->
+<div id="world" data-ga-world data-ga-art-stage>
+  <canvas id="stage"></canvas>
+  <div id="hotspots"></div>
+  <div id="bubbles" data-ga-feedback></div>
+  <section id="terminal" class="terminal" data-ga-world-object="terminal" data-ga-world-surface aria-labelledby="term-title">
+    <div class="term-tabs">
+      <span id="term-title" class="term-title"></span>
+      <div id="mode-switch"></div>
+      <span id="term-meta" class="term-meta" data-ga-meter></span>
+    </div>
+    <div id="code" class="code" aria-live="polite"></div>
+    <textarea id="editor" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off" hidden></textarea>
+    <div id="note" class="note" data-ga-cause hidden></div>
+    <div id="palette" class="palette"></div>
+    <div id="controls" class="controls"></div>
+  </section>
+</div>
+<header id="hud" class="ga-hud band top" data-ga-hud>
+  <span id="hud-title" class="hud-title"></span>
+  <span class="spacer"></span>
+  <span id="hud-clock" class="read" data-ga-meter></span>
+  <span id="hud-bay" class="read"></span>
+  <span id="hud-size" class="read"></span>
+  <a id="lang" class="lang ga-button" data-ga-locale-switch></a>
+</header>
+<footer class="band bottom">
+  <section data-ga-history-container hidden></section>
+  <div id="hud-actions"></div>
+  <button class="ga-button" id="pause" type="button"></button>
+</footer>
+<div class="ga-toast" id="ceremony" aria-live="polite"></div>
+<script src="ga-kernel.js"></script>
+<script src="rules.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
