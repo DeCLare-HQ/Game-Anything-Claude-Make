@@ -1,0 +1,660 @@
+{
+  "version": 1,
+  "game": "java-night-shift",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-11T06:29:27.988Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "i18n": {
+      "status": "PASS",
+      "summary": "ko and en replay the same runs across supported viewports",
+      "details": {
+        "problems": [],
+        "samples": {
+          "1001/informed/desktop/ko": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-informed-desktop-ko-0.jpg"
+              },
+              {
+                "step": 6,
+                "phase": "bay-split",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-informed-desktop-ko-6.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "bay-split",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-informed-desktop-ko-8.jpg"
+              },
+              {
+                "step": 13,
+                "phase": "ending",
+                "status": "won",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-informed-desktop-ko-13.jpg"
+              }
+            ],
+            "languageSwitch": {
+              "from": "ko",
+              "to": "en",
+              "preserved": true,
+              "translated": true
+            },
+            "errors": []
+          },
+          "1001/informed/desktop/en": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-informed-desktop-en-0.jpg"
+              },
+              {
+                "step": 6,
+                "phase": "bay-split",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-informed-desktop-en-6.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "bay-split",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-informed-desktop-en-8.jpg"
+              },
+              {
+                "step": 13,
+                "phase": "ending",
+                "status": "won",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-informed-desktop-en-13.jpg"
+              }
+            ],
+            "languageSwitch": {
+              "from": "en",
+              "to": "ko",
+              "preserved": true,
+              "translated": true
+            },
+            "errors": []
+          },
+          "1001/idle/desktop/ko": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-idle-desktop-ko-0.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-idle-desktop-ko-8.jpg"
+              },
+              {
+                "step": 15,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-idle-desktop-ko-15.jpg"
+              },
+              {
+                "step": 30,
+                "phase": "bay-ship",
+                "status": "lost",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-idle-desktop-ko-30.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          },
+          "1001/idle/desktop/en": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-idle-desktop-en-0.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-idle-desktop-en-8.jpg"
+              },
+              {
+                "step": 15,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-idle-desktop-en-15.jpg"
+              },
+              {
+                "step": 30,
+                "phase": "bay-ship",
+                "status": "lost",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-world-life/shots/i18n/1001-idle-desktop-en-30.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          }
+        },
+        "diagnostics": {
+          "untranslated": [],
+          "glossary": {
+            "file": null,
+            "findings": []
+          },
+          "reading": {
+            "ko": {
+              "units": "words",
+              "longest": 12,
+              "sentenceLimit": null,
+              "metric": null,
+              "densityLimit": null,
+              "maxScore": null,
+              "findings": []
+            },
+            "en": {
+              "units": "words",
+              "longest": 14,
+              "sentenceLimit": 25,
+              "metric": "estimated Flesch–Kincaid grade",
+              "densityLimit": 9,
+              "maxScore": 4.2,
+              "findings": []
+            }
+          }
+        },
+        "profiles": {
+          "desktop": {
+            "status": "PASS",
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            }
+          },
+          "phone": {
+            "status": "NOT_APPLICABLE",
+            "summary": "phone is outside the ga.json platforms declaration",
+            "details": {}
+          }
+        }
+      }
+    },
+    "world": {
+      "status": "PASS",
+      "summary": "world 64% of screen, actions in the world, median 117 words",
+      "details": {
+        "problems": [],
+        "shots": [
+          {
+            "id": "s1001-t000-ko-desktop",
+            "lang": "ko",
+            "worldShare": 0.644,
+            "actions": 12,
+            "actionsInWorld": 12,
+            "words": 158
+          },
+          {
+            "id": "s1001-t003-ko-desktop",
+            "lang": "ko",
+            "worldShare": 0.664,
+            "actions": 17,
+            "actionsInWorld": 17,
+            "words": 150
+          },
+          {
+            "id": "s1001-t006-ko-desktop",
+            "lang": "ko",
+            "worldShare": 0.623,
+            "actions": 8,
+            "actionsInWorld": 8,
+            "words": 135
+          },
+          {
+            "id": "s1001-t010-ko-desktop",
+            "lang": "ko",
+            "worldShare": 0.644,
+            "actions": 12,
+            "actionsInWorld": 12,
+            "words": 123
+          },
+          {
+            "id": "s1001-t000-en-desktop",
+            "lang": "en",
+            "worldShare": 0.63,
+            "actions": 12,
+            "actionsInWorld": 12,
+            "words": 111
+          },
+          {
+            "id": "s1001-t003-en-desktop",
+            "lang": "en",
+            "worldShare": 0.66,
+            "actions": 17,
+            "actionsInWorld": 17,
+            "words": 117
+          },
+          {
+            "id": "s1001-t006-en-desktop",
+            "lang": "en",
+            "worldShare": 0.623,
+            "actions": 8,
+            "actionsInWorld": 8,
+            "words": 98
+          },
+          {
+            "id": "s1001-t010-en-desktop",
+            "lang": "en",
+            "worldShare": 0.64,
+            "actions": 12,
+            "actionsInWorld": 12,
+            "words": 86
+          }
+        ],
+        "thresholds": {
+          "minWorldDesktop": 0.6,
+          "minWorldPhone": 0.5,
+          "minWorldAny": 0.45,
+          "minActionsInWorld": 0.6,
+          "maxWordsMedian": 80,
+          "maxWordsAny": 140
+        },
+        "checks": {
+          "words": {
+            "status": "NOT_APPLICABLE",
+            "summary": "ga.json declares a text-driven mechanic"
+          }
+        }
+      }
+    },
+    "life": {
+      "status": "PASS",
+      "summary": "2 visible characters, 12 responsive actions, 7 lines from 1 speakers, 0 NPC exchanges,  depth",
+      "details": {
+        "seed": 1000,
+        "platform": "desktop",
+        "lang": "ko",
+        "cast": [
+          {
+            "id": "r1",
+            "role": "player"
+          },
+          {
+            "id": "foreman",
+            "role": "npc"
+          }
+        ],
+        "largestCast": 2,
+        "lines": [
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          },
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          },
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          },
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          },
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          },
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          },
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          }
+        ],
+        "actions": [
+          {
+            "index": 0,
+            "id": "b-for-each",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 16,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "id": "wait",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 16,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "id": "b-skip-c",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 16,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "id": "b-ship-c",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 17,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "id": "b-close",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 17,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "id": "b-ship-i",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 17,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "id": "run",
+            "stateChanges": [
+              "r1",
+              "foreman"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 17,
+                "prompt": true
+              },
+              {
+                "actor": "foreman",
+                "ms": 17,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 7,
+            "id": "undo",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 16,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 8,
+            "id": "run",
+            "stateChanges": [
+              "r1",
+              "foreman"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 17,
+                "prompt": true
+              },
+              {
+                "actor": "foreman",
+                "ms": 17,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 9,
+            "id": "b-div",
+            "stateChanges": [],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 17,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 16,
+            "id": "wait",
+            "stateChanges": [],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 17,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 24,
+            "id": "run",
+            "stateChanges": [
+              "foreman"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 16,
+                "prompt": true
+              },
+              {
+                "actor": "foreman",
+                "ms": 16,
+                "prompt": true
+              }
+            ]
+          }
+        ],
+        "depthModes": [],
+        "npcInteractions": 0,
+        "playerInteractions": 0,
+        "checks": {
+          "depth": {
+            "status": "NOT_APPLICABLE",
+            "summary": "Cast configuration uses a flat composition"
+          }
+        },
+        "stateChanges": 12,
+        "speakers": [
+          "foreman"
+        ],
+        "barks": 7,
+        "responseMs": 300,
+        "problems": [],
+        "errors": []
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:7b4d47147de443e02fd3e5d67a8d25e9fb0fbfb923c6a4c3da783b69250e45d0",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:7b4d47147de443e02fd3e5d67a8d25e9fb0fbfb923c6a4c3da783b69250e45d0"
+  },
+  "reportFile": "qa/subsets/i18n-world-life/verification.json",
+  "savedFullReport": null
+}

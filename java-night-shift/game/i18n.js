@@ -1,6 +1,8 @@
 // Browser locale boot for a standalone package. Rules only emit stable message keys.
 (() => {
-  const requested = new URLSearchParams(location.search).get('lang');
+  // ?lang=en on a normal server; #en where only a hash reaches the page (an embedded viewer).
+  const hash = location.hash.slice(1);
+  const requested = hash === 'en' || hash === 'ko' ? hash : new URLSearchParams(location.search).get('lang');
   const lang = requested === 'en' ? 'en' : 'ko';
   document.documentElement.lang = lang;
 

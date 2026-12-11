@@ -383,7 +383,12 @@
     const other = t.lang === 'ko' ? 'en' : 'ko';
     const url = new URL(location.href); url.searchParams.set('lang', other);
     lang.href = url.toString(); lang.textContent = t('lang');
-    lang.onclick = (e) => { e.preventDefault(); sessionStorage.setItem('jns-snap', JSON.stringify(K.api.snapshot())); location.href = url.toString(); };
+    lang.onclick = (e) => {
+      e.preventDefault();
+      try { sessionStorage.setItem('jns-snap', JSON.stringify(K.api.snapshot())); } catch { /* the shift restarts */ }
+      if (location.search) { location.href = url.toString(); return; }
+      location.hash = other; location.reload();
+    };
     // terminal
     $('term-title').textContent = t('term.title', { n: Math.min(S.bay + 1, S.bays) });
     $('term-meta').textContent = t('term.meta', { size: S.tokens.length });
@@ -452,7 +457,7 @@
       bub.style.maxWidth = `${Math.min(460, edge - 28)}px`;
       box = bub.getBoundingClientRect();
       bub.style.left = `${edge - 12 - box.width}px`;
-      bub.style.top = `${Math.max(60, head.y - 8)}px`;
+      bub.style.top = `${Math.max(60, head.y + 84 * cam.s - box.height)}px`;   // level with the monitor's foot, above R-1's rail
     }
     noteFor(replay && !replay.done ? null : S.last);
     document.querySelector('.result')?.remove();
@@ -524,8 +529,9 @@
   addEventListener('resize', () => { resize(); layout(); });
   const seed = Number(params.get('seed')) || 1;
   K.api.reset(seed);
-  const saved = sessionStorage.getItem('jns-snap');
-  if (saved) { sessionStorage.removeItem('jns-snap'); try { K.api.restore(JSON.parse(saved)); } catch { /* fresh run */ } }
+  let saved = null;
+  try { saved = sessionStorage.getItem('jns-snap'); sessionStorage.removeItem('jns-snap'); } catch { /* storage unavailable */ }
+  if (saved) { try { K.api.restore(JSON.parse(saved)); } catch { /* fresh run */ } }
   window.__GA__ = K.api;
   resize();
   layout();

@@ -36,7 +36,7 @@ body { font-family: var(--ui-font); font-size: 18px; }
 #mode-switch .ga-button { min-block-size: 36px; padding: 4px 12px; font-size: 15px; }
 #mode-switch .ga-button[aria-current="true"] { background: var(--ga-surface); border-color: var(--ga-accent); color: var(--ga-ink); }
 
-.code { flex: 1 1 auto; min-height: 72px; overflow: auto; padding: 10px 0; font-family: var(--code-font); font-size: 15px; line-height: 1.75; background: var(--ga-surface); }
+.code { flex: 1 1 auto; min-height: 96px; overflow: auto; padding: 10px 0; font-family: var(--code-font); font-size: 15px; line-height: 1.75; background: var(--ga-surface); }
 .ln { display: flex; padding-inline-end: 10px; }
 .ln .n { flex: none; width: 34px; text-align: right; padding-inline-end: 10px; color: var(--ga-mid); }
 .ln .src { white-space: pre; }
@@ -54,13 +54,13 @@ body { font-family: var(--ui-font); font-size: 18px; }
 .note.ok { border-color: var(--ga-success); }
 .note .h { font-weight: 700; color: var(--ga-danger); font-size: 15px; }
 .note.ok .h { color: var(--ga-success); }
-.palette { flex: 0 0 auto; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid var(--ga-ground); }
+.palette { flex: 0 1 auto; min-height: 88px; overflow-y: auto; align-content: flex-start; overscroll-behavior: contain; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid var(--ga-ground); }
 .palette .label { width: 100%; font-size: 13px; color: var(--ga-mid); }
 .blk { font-family: var(--code-font); font-size: 14px; text-align: start; min-block-size: 44px; padding: 6px 10px; white-space: pre; }
 .blk.close { color: var(--ga-accent); }
 @media (pointer: fine) { .palette .blk, .palette .tok { min-block-size: 36px; padding-block: 3px; } }
 .tok { font-family: var(--code-font); font-size: 14px; min-inline-size: 44px; min-block-size: 44px; padding: 4px 6px; }
-.controls { display: flex; gap: 8px; padding: 8px 10px 10px; }
+.controls { flex: 0 0 auto; display: flex; gap: 8px; padding: 8px 10px 10px; }
 .controls .ga-button { flex: 1; font-size: 16px; font-weight: 700; }
 .controls [data-ga-action="run"] { flex: 1.4; }
 .ga-button[data-primary] { color: var(--ga-on-accent); background: var(--ga-accent); }
