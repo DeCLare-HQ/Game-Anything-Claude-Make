@@ -26,4 +26,5 @@ Claude Code에서 이렇게 말하면 됩니다: `ga-start로 "광합성 과정�
 
 - `first-game/` – 빵집 템플릿으로 만든 테스트 게임
 - `.mcp.json` – Serena, Context7 MCP 서버 (처음 열 때 승인 필요)
+- `.claude/skills/pixelfx` – [pixelfx](https://github.com/patch-gg/pixelfx) 스킬: 픽셀아트 이펙트 244종 사용·재색칠·스프라이트시트 내보내기·새 이펙트 제작. `setup.sh`가 저장소 옆 `../pixelfx`에 라이브러리를 받습니다.
 - `추천목록.md` – 함께 쓰면 좋은 도구 목록

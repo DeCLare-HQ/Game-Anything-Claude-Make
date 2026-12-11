@@ -14,4 +14,9 @@ if [ -d /opt/pw-browsers ]; then
   ln -sfn /opt/pw-browsers/chromium-1243 "$B/chromium-1255"
   ln -sfn /opt/pw-browsers/chromium_headless_shell-1243 "$B/chromium_headless_shell-1255"
 fi
+# pixelfx: pixel art effects library and its skill expect a checkout next to the project.
+PFX="$(dirname "$ROOT")/pixelfx"
+if [ ! -f "$PFX/tools/render.mjs" ]; then
+  git clone --depth 1 https://github.com/patch-gg/pixelfx.git "$PFX"
+fi
 echo "Game-Anything ready. Try: npx --no-install ga serve first-game"
