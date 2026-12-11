@@ -96,3 +96,26 @@ body { font-family: var(--ui-font); font-size: 18px; }
 .bubble, .note, .result, .intro { word-break: keep-all; overflow-wrap: anywhere; }
 .bubble.bark.side::after { bottom: auto; top: 18px; left: auto; right: -9px; border: 8px solid transparent; border-right: 0; border-left-color: var(--ga-accent); }
 @media (max-width: 820px) { .hud-title { font-size: 16px; } }
+
+/* work order, hints and help */
+.brief { flex: 0 0 auto; border-bottom: 1px solid var(--ga-ground); background: #122230; }
+.brief-head { display: flex; align-items: center; gap: 6px; padding: 4px 10px; flex-wrap: wrap; }
+.brief-toggle { all: unset; cursor: pointer; display: inline-flex; gap: 10px; align-items: baseline; font-weight: 700; font-size: 15px; color: var(--ga-ink); min-block-size: 32px; }
+.brief-toggle:focus-visible { outline: 2px solid var(--ga-accent); outline-offset: 2px; }
+.brief-state { font-weight: 400; font-size: 13px; color: var(--ga-accent); }
+.help { margin-inline-start: auto; display: flex; gap: 6px; }
+.help-btn { min-block-size: 32px; padding: 3px 10px; font-size: 13px; }
+#help .help-btn.pass[data-armed], #help .help-btn.pass[data-armed]:hover { background: var(--ga-danger); border-color: var(--ga-danger); color: var(--ga-night); font-weight: 700; }
+.brief-body { padding: 0 12px 6px; font-size: 13.5px; line-height: 1.42; max-height: 34vh; overflow-y: auto; }
+.brief-row { display: grid; grid-template-columns: 4.6em 1fr; gap: 8px; padding: 1px 0; word-break: keep-all; overflow-wrap: anywhere; }
+.brief-row b { color: var(--ga-mid); font-weight: 600; }
+.brief code, .hint code { font-family: var(--code-font); font-size: 0.95em; color: var(--ga-accent); }
+.hint { flex: 0 0 auto; margin: 6px 10px 0; padding: 6px 10px; border: 1px solid var(--ga-accent); border-inline-start: 4px solid var(--ga-accent); border-radius: 4px;
+  font-size: 14px; line-height: 1.5; max-height: 22vh; overflow-y: auto; word-break: keep-all; overflow-wrap: anywhere; }
+.hint .h { font-weight: 700; color: var(--ga-accent); font-size: 13px; }
+.hint p { margin: 2px 0; }
+.blk.suggest { border-color: var(--ga-success); box-shadow: 0 0 0 1px var(--ga-success); position: relative; }
+.blk.suggest::before { content: attr(data-step); position: absolute; top: -8px; left: -6px; min-width: 18px; height: 18px; border-radius: 9px;
+  background: var(--ga-success); color: var(--ga-night); font-size: 12px; line-height: 18px; text-align: center; font-weight: 700; }
+.result .score { font-family: var(--code-font); font-size: 15px; color: var(--ga-accent); }
+@media (pointer: coarse) { .help-btn, .brief-toggle { min-block-size: 44px; } }

@@ -377,6 +377,7 @@
         B('ship-1', 'arm.ship(bays[1]);', ['K4:violate']),
         B('ship-3', 'arm.ship(bays[3]);', ['K4:violate']),
       ],
+      answer: ['for-each', 'skip-c', 'ship-c', 'close'],
       targetTokens: 24,
       pieces: 4,
       targetSteps: 14,
@@ -422,6 +423,7 @@
         B('order', 'arm.order(boxes);', [], true),
         B('order-div', 'arm.order(load / cap);', ['K3:violate']),
       ],
+      answer: ['ceil', 'order'],
       targetTokens: 20,
       pieces: 2,
       targetSteps: 2,
@@ -453,6 +455,17 @@
   // The shift clock counts 10-second ticks: editing takes time too, so every episode ends.
   const TICKS_PER_MIN = 6, RUN_TICKS = 15 * 6, COMPILE_TICKS = 2 * 6, WAIT_TICKS = 5 * 6, BLOCK_TICKS = 3, TOKEN_TICKS = 1, EDIT_TICKS = 1, MAX_TOKENS = 80;
   const minutesOf = (S) => Math.max(0, Math.ceil(S.ticks / TICKS_PER_MIN));
+  // Score: each cleared bay is worth 100; a passed bay earns nothing; every hint and every token costs.
+  const CLEAR_POINTS = 100, HINT_COST = 15, MAX_HINTS = 3;
+  function scoreOf(S) {
+    const size = S.cleared.reduce((n, c) => n + c.tokens, 0);
+    const hints = S.hints.reduce((n, h) => n + h, 0);
+    return { score: S.cleared.length * CLEAR_POINTS - size - hints * HINT_COST, cleared: S.cleared.length, size, hints, passed: S.passed.length };
+  }
+  function nextBay(S) {
+    if (S.bay < BAYS.length - 1) { S.bay += 1; S.tokens = []; S.groups = []; S.groupIds = []; prefill(S); }
+    else S.bay = BAYS.length;
+  }
 
   // Compile and run the program against practice then every truck order; stop at the first failure.
   function runProgram(S, t) {
@@ -531,6 +544,13 @@
     } else if (id === 'wait') {
       S.ticks -= WAIT_TICKS; S.foreman = 'foreman.wait';
       S.events.push({ kind: 'wait' });
+    } else if (id === 'hint') {
+      S.hints[S.bay] += 1; S.ticks -= EDIT_TICKS; S.foreman = 'foreman.hint';
+      S.events.push({ kind: 'hint', bay: BAYS[S.bay].id, level: S.hints[S.bay] });
+    } else if (id === 'pass') {
+      S.passed.push(BAYS[S.bay].id); S.ticks -= EDIT_TICKS; S.last = null; S.foreman = 'foreman.passed';
+      S.events.push({ kind: 'passed', bay: BAYS[S.bay].id });
+      nextBay(S);
     } else if (id === 'run') {
       S.runs += 1;
       const r = runProgram(S, t);
@@ -541,8 +561,7 @@
         S.cleared.push({ bay: bay.id, tokens: S.tokens.length, steps: r.steps, tokenMedal: S.tokens.length <= bay.targetTokens });
         S.events.push({ kind: 'cleared', bay: bay.id });
         S.foreman = 'foreman.cleared';
-        if (S.bay < BAYS.length - 1) { S.bay += 1; S.tokens = []; S.groups = []; S.groupIds = []; prefill(S); }
-        else S.bay = BAYS.length;
+        nextBay(S);
       } else {
         S.events.push({ kind: r.compile ? 'compile' : 'fail', why: r.why || r.compile.key });
         S.foreman = r.compile ? 'foreman.compile' : r.case.kind === 'truck' ? 'foreman.truck' : 'foreman.fail';
@@ -551,11 +570,11 @@
   }
 
   window.GAME_RULES = {
-    BAYS, TOKENS, TEXT, tokenize, format, lineOf,
+    BAYS, TOKENS, TEXT, tokenize, format, lineOf, scoreOf, HINT_COST, CLEAR_POINTS, MAX_HINTS,
     init(seed, t) {
       return {
         bay: 0, bays: BAYS.length, ticks: 150 * TICKS_PER_MIN, minutes: 150, startMinutes: 150, mode: 'blocks',
-        tokens: [], groups: [], groupIds: [], cleared: [], runs: 0, events: [], palette: 'all', textMode: true, prog: 0, reward: 0, prefill: null,
+        tokens: [], groups: [], groupIds: [], cleared: [], passed: [], hints: BAYS.map(() => 0), help: true, runs: 0, events: [], palette: 'all', textMode: true, prog: 0, reward: 0, prefill: null,
         truck: BAYS.map((b) => b.truck(t)), last: null, foreman: 'foreman.start',
       };
     },
@@ -575,6 +594,10 @@
         out.push({ id: 'run', at: 'robot' });
       }
       if (S.mode === 'text' || S.textMode) out.push({ id: S.mode === 'blocks' ? 'mode-text' : 'mode-blocks', at: 'terminal' });
+      if (S.help) {
+        if (S.hints[S.bay] < MAX_HINTS) out.push({ id: 'hint', at: 'terminal', type: 'help' });
+        out.push({ id: 'pass', at: 'terminal', type: 'help' });
+      }
       out.push({ id: 'wait', idle: true });
       return out;
     },
@@ -584,7 +607,9 @@
       // Shaped reward for agents: the change in a careful player's progress, plus the ending.
       const before = S.prog || 0, after = window.GAME_RULES.progress(S);
       const st = window.GAME_RULES.status(S);
-      S.reward = Math.round(((after - before) + (st === 'won' ? 1 : st === 'lost' ? -1 : 0)) * 1000) / 1000;
+      const help = a.id === 'pass' ? -0.25 : a.id === 'hint' ? -0.05 : 0;
+      const end = st === 'won' ? (S.passed.length ? 0 : 1) : st === 'lost' ? -1 : 0;
+      S.reward = Math.round(((after - before) + help + end) * 1000) / 1000;
       S.prog = after;
     },
     status(S) {
@@ -595,7 +620,7 @@
     // A careful player's closeness: bays cleared, then how many orders the current program already
     // handles, then how many rule-following statements it has.
     progress(S) {
-      if (S.bay >= BAYS.length) return 1;
+      if (S.bay >= BAYS.length) return S.cleared.length / BAYS.length;
       return Math.min(0.99, (S.cleared.length + partial(S)) / BAYS.length);
     },
     phase(S) { return S.bay >= BAYS.length ? 'ending' : `bay-${BAYS[S.bay].id}`; },
@@ -626,14 +651,15 @@
           { ship: ['for-each', 'skip-c', 'ship-c'], split: ['ceil'] },
           { ship: ['for-each', 'skip-c'], split: ['ceil'], buggy: { ship: ['for-le', 'skip-i'], split: ['div'] } },
           null][difficulty - 1];
-        return { minutes: [150, 120, 90][difficulty - 1], palette: ['core', 'core', 'all'][difficulty - 1], textMode: difficulty >= 3, prefill };
+        // Tasks measure unaided coding: hints and passes are for people, so env tasks switch them off.
+        return { minutes: [150, 120, 90][difficulty - 1], palette: ['core', 'core', 'all'][difficulty - 1], textMode: difficulty >= 3, prefill, help: false };
       },
-      setup(S, { spec }) { S.ticks = spec.minutes * TICKS_PER_MIN; S.minutes = spec.minutes; S.startMinutes = spec.minutes; S.palette = spec.palette; S.textMode = spec.textMode; S.prefill = spec.prefill; prefill(S); S.prog = window.GAME_RULES.progress(S); },
+      setup(S, { spec }) { S.ticks = spec.minutes * TICKS_PER_MIN; S.minutes = spec.minutes; S.startMinutes = spec.minutes; S.palette = spec.palette; S.textMode = spec.textMode; S.prefill = spec.prefill; S.help = spec.help !== false; prefill(S); S.prog = window.GAME_RULES.progress(S); },
       reward(S) { return S.reward || 0; },
       verify(S) {
         const outcome = window.GAME_RULES.status(S);
-        const size = S.cleared.reduce((n, c) => n + c.tokens, 0);
-        return { success: outcome === 'won', outcome, score: S.cleared.length * 100 - size, size };
+        const sc = scoreOf(S);
+        return { success: outcome === 'won' && !sc.passed, outcome, score: sc.score, size: sc.size, hints: sc.hints, passed: sc.passed };
       },
       counterfactual(S) {
         const flip = (cs) => cs.map((c) => (c.slots ? { slots: c.slots.map((v, n) => (n === 0 ? v : 1 - v)) } : { load: c.load + 1, cap: c.cap }));

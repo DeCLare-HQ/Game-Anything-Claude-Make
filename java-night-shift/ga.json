@@ -255,7 +255,9 @@
       "run": {},
       "mode-text": {},
       "mode-blocks": {},
-      "wait": {}
+      "wait": {},
+      "hint": {},
+      "pass": {}
     },
     "tasks": {
       "splits": {

@@ -14,6 +14,7 @@
   const role = (name) => css.getPropertyValue(`--ga-${name}`).trim();
   const terminal = $('terminal'), code = $('code'), editor = $('editor'), note = $('note');
   const palette = $('palette'), controls = $('controls'), modeSwitch = $('mode-switch');
+  const briefToggle = $('brief-toggle'), briefBody = $('brief-body'), help = $('help'), hintBox = $('hint');
   const hotspots = $('hotspots'), bubbles = $('bubbles'), hudActions = $('hud-actions'), ceremony = $('ceremony');
   document.documentElement.dataset.gaFlow = 'off';
   $('pause').remove();
@@ -366,6 +367,51 @@
     if (action) b.setAttribute('data-ga-action', action);
     parent.appendChild(b); return b;
   }
+  // Text with `code` spans: backtick segments become <code>, everything else stays plain text.
+  function rich(el, text) {
+    el.textContent = '';
+    text.split('`').forEach((part, n) => {
+      if (!part) return;
+      if (n % 2) { const c = document.createElement('code'); c.textContent = part; el.appendChild(c); } else el.appendChild(document.createTextNode(part));
+    });
+    return el;
+  }
+  // The work order is open while the bay's program is empty, unless the player chose otherwise.
+  const briefChoice = new Map();
+  let passArmed = false, passTimer = 0;
+  function renderBrief(S, bay, legal) {
+    const bi = Math.min(S.bay, R.BAYS.length - 1);
+    const over = K.api.status() !== 'playing';
+    const open = !over && (briefChoice.has(bi) ? briefChoice.get(bi) : S.tokens.length === 0);
+    $('brief-title').textContent = t('brief.title', { n: bi + 1 });
+    $('brief-state').textContent = open ? t('brief.hide') : t('brief.show');
+    briefToggle.setAttribute('aria-expanded', String(open));
+    briefBody.hidden = !open;
+    briefBody.innerHTML = '';
+    for (const [label, key] of [['brief.goal', `brief.${bay.id}.goal`], ['brief.rule', `brief.${bay.id}.rule`],
+      ['brief.example', `brief.${bay.id}.example`]]) {
+      const row = document.createElement('div'); row.className = 'brief-row';
+      const b = document.createElement('b'); b.textContent = t(label);
+      row.append(b, rich(document.createElement('span'), t(key)));
+      briefBody.appendChild(row);
+    }
+    help.innerHTML = '';
+    const used = S.hints[bi] || 0;
+    if (legal.has('hint')) button(help, 'hint', t('action.hint', { n: used + 1, max: R.MAX_HINTS, cost: R.HINT_COST }), 'ga-button help-btn');
+    else if (S.bay < R.BAYS.length) { const out = button(help, null, t('action.hintOut'), 'ga-button help-btn'); out.disabled = true; }
+    if (legal.has('pass')) {
+      const pass = button(help, 'pass', passArmed ? t('action.passConfirm') : t('action.pass', { cost: R.CLEAR_POINTS }), 'ga-button help-btn pass');
+      if (passArmed) pass.setAttribute('data-armed', '');
+    }
+    // unlocked hints, newest last
+    hintBox.hidden = !used || over;
+    hintBox.innerHTML = '';
+    if (!hintBox.hidden) {
+      const h = document.createElement('div'); h.className = 'h'; h.textContent = t('hint.label', { n: used, max: R.MAX_HINTS });
+      hintBox.appendChild(h);
+      for (let n = 1; n <= used; n++) hintBox.appendChild(rich(document.createElement('p'), t(`hint.${bay.id}.${n}`)));
+    }
+  }
   function layout() {
     const S = K.S;
     const status = K.api.status();
@@ -403,11 +449,14 @@
     editor.placeholder = t('editor.hint');
     palette.innerHTML = '';
     const lab = document.createElement('div'); lab.className = 'label';
-    lab.textContent = `${S.mode === 'blocks' ? t('palette.blocks') : t('palette.tokens')} · ${t(`bay.${bay.id}`)}`;
+    rich(lab, t(S.mode === 'blocks' ? 'brief.how.blocks' : 'brief.how.text'));
     palette.appendChild(lab);
+    renderBrief(S, bay, legal);
+    const suggest = S.bay < R.BAYS.length && (S.hints[S.bay] || 0) >= R.MAX_HINTS ? bay.answer : [];
+    const mark = (btn, id) => { const k = suggest.indexOf(id); if (k >= 0) { btn.classList.add('suggest'); btn.dataset.step = String(k + 1); } };
     if (S.mode === 'blocks') {
-      for (const b of bay.blocks) if (legal.has(`b-${b.id}`)) button(palette, `b-${b.id}`, b.text, 'ga-button blk');
-      if (legal.has('b-close')) button(palette, 'b-close', '}', 'ga-button blk close');
+      for (const b of bay.blocks) if (legal.has(`b-${b.id}`)) mark(button(palette, `b-${b.id}`, b.text, 'ga-button blk'), b.id);
+      if (legal.has('b-close')) mark(button(palette, 'b-close', '}', 'ga-button blk close'), 'close');
     } else {
       for (const [id, text] of R.TOKENS) if (legal.has(`t-${id}`)) button(palette, `t-${id}`, text, 'ga-button tok');
     }
@@ -432,7 +481,7 @@
     const head = toScreen(FOREMAN.x + 42, FOREMAN.y);
     bubbles.innerHTML = '';
     const bub = document.createElement('div'); bub.className = 'bubble bark ga-dialogue';
-    const key = status !== 'playing' ? `foreman.${status}`
+    const key = status === 'won' && S.passed.length ? 'foreman.won.passed' : status !== 'playing' ? `foreman.${status}`
       : S.bay === 1 && !S.tokens.length && S.foreman === 'foreman.cleared' ? 'foreman.split' : S.foreman;
     if (key !== barkKey) { barkKey = key; barkSerial += 1; }
     bub.innerHTML = '<canvas width="60" height="60" aria-hidden="true"></canvas><b></b><span data-ga-life-line></span>';
@@ -466,11 +515,19 @@
       const box = document.createElement('div'); box.className = 'result ga-panel';
       const size = S.cleared.reduce((n, c) => n + c.tokens, 0);
       box.innerHTML = '<h2></h2><p></p>';
-      box.querySelector('h2').textContent = t(`ending.${status}`);
+      box.querySelector('h2').textContent = status === 'won' && S.passed.length ? t('ending.passed', { n: S.passed.length }) : t(`ending.${status}`);
       box.querySelector('p').textContent = t('ending.summary', { size, runs: S.runs, min: Math.max(0, S.minutes) });
+      const sc = R.scoreOf(S);
+      const score = document.createElement('p'); score.className = 'score';
+      score.textContent = t('ending.score', { ...sc, cost: R.HINT_COST });
+      box.querySelector('p').after(score);
       if (status === 'lost') box.setAttribute('data-ga-cause', 'minutes');
       const retry = button(box, null, t('action.retry'));
       retry.setAttribute('data-ga-restart', ''); retry.setAttribute('data-ga-ui', 'restart'); retry.setAttribute('data-primary', '');
+      // Over the depot, never over the terminal: the code stays readable beside the result.
+      const tr = terminal.getBoundingClientRect();
+      if (tr.top > cam.H * 0.3) Object.assign(box.style, { top: `${(56 + tr.top) / 2}px` });
+      else Object.assign(box.style, { left: `${tr.left / 2}px`, width: `min(560px, ${tr.left - 32}px)` });
       document.body.appendChild(box);
     }
     renderCode(performance.now());
@@ -480,9 +537,21 @@
   document.body.addEventListener('pointerdown', (e) => e.target.closest('[data-ga-action]')?.setAttribute('aria-pressed', 'true'));
   document.body.addEventListener('click', (e) => {
     if (e.target.closest('[data-ga-restart]')) { replay = null; dirty = false; K.api.reset(Number(params.get('seed')) || 1); return; }
+    if (e.target.closest('#brief-toggle')) {
+      const bi = Math.min(K.S.bay, R.BAYS.length - 1);
+      briefChoice.set(bi, briefBody.hidden); layout(); return;
+    }
     const el = e.target.closest('[data-ga-action], [data-ga-text-run]');
     if (!el) return;
     const id = el.getAttribute('data-ga-action');
+    if (id === 'pass' && !passArmed) {
+      passArmed = true; clearTimeout(passTimer);
+      passTimer = setTimeout(() => { passArmed = false; layout(); }, 3500);
+      layout(); return;
+    }
+    if (id === 'pass') { passArmed = false; clearTimeout(passTimer); dirty = false; }
+    if (id === 'hint') briefChoice.set(Math.min(K.S.bay, R.BAYS.length - 1), false);   // the hint card takes the work order's room
+    if (id === 'hint' || id === 'pass') { K.api.step(id); return; }
     if (K.S.mode === 'text' && id !== 'clear' && id !== 'mode-blocks' && !syncText()) return;
     if (id === 'clear') dirty = false;
     if (K.S.mode === 'text' && id === 'mode-blocks' && dirty) syncText();
@@ -506,8 +575,9 @@
       const rev = cast.robot.revision;
       setTimeout(() => { if (cast.robot.revision !== rev) return; pose(cast.robot, outcome, 'run', 1400); pose(cast.foreman, outcome, 'run', 1400); }, ms);
     } else if (ev === 'step' && a) {
-      const st = a.id === 'undo' || a.id === 'clear' || a.id === 'wait' ? 'react' : 'work';
-      pose(cast.robot, st, a.id, 380);
+      const st = a.id === 'undo' || a.id === 'clear' || a.id === 'wait' ? 'react' : a.id === 'pass' ? 'fail' : 'work';
+      pose(cast.robot, st, a.id, a.id === 'pass' ? 900 : 380);
+      if (a.id === 'hint' || a.id === 'pass') pose(cast.foreman, 'react', a.id, 900);
     }
     if (ev === 'step' && a && a.id !== 'run') { replay = null; pendingCeremony = false; }
     if (ev === 'step' && a && a.id === 'clear') dirty = false;

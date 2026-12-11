@@ -27,6 +27,15 @@
           "sha256": "1836a8a68c0c16d362a9e2e33d374b719d92895d78ed01416545360c91a5c16a"
         }
       ]
+    },
+    {
+      "stage": "greybox",
+      "source": "game/index.html",
+      "revision": "64890d724de93e01a0d169a9208ae0aa31d653806d8ba88d1d841ec980ee754d",
+      "verdict": "revise",
+      "note": "어떤 코드를 짜라는건지 구체적인 문제나 방향성을 처음에 제시해 주지 않아서 시작하기 어렵고 모르는 것은 힌트 기능으로 풀 수 있게 아니면 패스로 점수가 까이지만 넘어갈 수 있게 기능 추가",
+      "at": "2026-12-11T06:38:02.387Z",
+      "buildDigest": "sha256:7b4d47147de443e02fd3e5d67a8d25e9fb0fbfb923c6a4c3da783b69250e45d0"
     }
   ]
 }
