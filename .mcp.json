@@ -11,7 +11,7 @@
         "--context",
         "claude-code",
         "--project",
-        "/home/user/game-anything-claude-make"
+        "/home/user/Game-Anything-Claude-Make"
       ],
       "env": {}
     },

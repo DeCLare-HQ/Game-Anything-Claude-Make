@@ -22,6 +22,10 @@ Claude Code에서 이렇게 말하면 됩니다: `ga-start로 "광합성 과정�
 | `npx --no-install ga verify <폴더>` | 6가지 품질 검사 |
 | `npx --no-install ga init <폴더> --id <id> --title "<제목>" --template room-management` | 템플릿으로 새 게임 |
 
+## 폴더 규칙
+
+게임마다 `/home/user/Game-Anything-Claude-Make/<게임-id>/` 폴더를 하나씩 만듭니다 (예: `first-game/`, `photosynthesis/`).
+
 ## 들어 있는 것
 
 - `first-game/` – 빵집 템플릿으로 만든 테스트 게임
