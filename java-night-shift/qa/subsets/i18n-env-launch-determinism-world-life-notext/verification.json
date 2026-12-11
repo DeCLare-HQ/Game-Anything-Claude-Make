@@ -1,0 +1,1249 @@
+{
+  "version": 1,
+  "game": "java-night-shift",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-11T06:08:57.990Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "i18n": {
+      "status": "PASS",
+      "summary": "ko and en replay the same runs across supported viewports",
+      "details": {
+        "problems": [],
+        "samples": {
+          "1001/informed/desktop/ko": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-informed-desktop-ko-0.jpg"
+              },
+              {
+                "step": 6,
+                "phase": "bay-split",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-informed-desktop-ko-6.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "bay-split",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-informed-desktop-ko-8.jpg"
+              },
+              {
+                "step": 13,
+                "phase": "ending",
+                "status": "won",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-informed-desktop-ko-13.jpg"
+              }
+            ],
+            "languageSwitch": {
+              "from": "ko",
+              "to": "en",
+              "preserved": true,
+              "translated": true
+            },
+            "errors": []
+          },
+          "1001/informed/desktop/en": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-informed-desktop-en-0.jpg"
+              },
+              {
+                "step": 6,
+                "phase": "bay-split",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-informed-desktop-en-6.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "bay-split",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-informed-desktop-en-8.jpg"
+              },
+              {
+                "step": 13,
+                "phase": "ending",
+                "status": "won",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-informed-desktop-en-13.jpg"
+              }
+            ],
+            "languageSwitch": {
+              "from": "en",
+              "to": "ko",
+              "preserved": true,
+              "translated": true
+            },
+            "errors": []
+          },
+          "1001/idle/desktop/ko": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-idle-desktop-ko-0.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-idle-desktop-ko-8.jpg"
+              },
+              {
+                "step": 15,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-idle-desktop-ko-15.jpg"
+              },
+              {
+                "step": 30,
+                "phase": "bay-ship",
+                "status": "lost",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "ko",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-idle-desktop-ko-30.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          },
+          "1001/idle/desktop/en": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-idle-desktop-en-0.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-idle-desktop-en-8.jpg"
+              },
+              {
+                "step": 15,
+                "phase": "bay-ship",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-idle-desktop-en-15.jpg"
+              },
+              {
+                "step": 30,
+                "phase": "bay-ship",
+                "status": "lost",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n-env-launch-determinism-world-life-notext/shots/i18n/1001-idle-desktop-en-30.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          }
+        },
+        "diagnostics": {
+          "untranslated": [],
+          "glossary": {
+            "file": null,
+            "findings": []
+          },
+          "reading": {
+            "ko": {
+              "units": "words",
+              "longest": 12,
+              "sentenceLimit": null,
+              "metric": null,
+              "densityLimit": null,
+              "maxScore": null,
+              "findings": []
+            },
+            "en": {
+              "units": "words",
+              "longest": 14,
+              "sentenceLimit": 25,
+              "metric": "estimated Flesch–Kincaid grade",
+              "densityLimit": 9,
+              "maxScore": 4.2,
+              "findings": []
+            }
+          }
+        },
+        "profiles": {
+          "desktop": {
+            "status": "PASS",
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            }
+          },
+          "phone": {
+            "status": "NOT_APPLICABLE",
+            "summary": "phone is outside the ga.json platforms declaration",
+            "details": {}
+          }
+        }
+      }
+    },
+    "env": {
+      "status": "PASS",
+      "summary": "RL environment: trains compact-correct-code; 12 tasks verified across difficulty 1–3, difficulty window passed, no leaks, headless = browser over 40 steps",
+      "details": {
+        "problems": [],
+        "leak": {
+          "pass": true,
+          "variants": 3,
+          "leaks": []
+        },
+        "tasks": [
+          {
+            "seed": 100000,
+            "split": "train",
+            "difficulty": 1,
+            "result": {
+              "success": true,
+              "outcome": "won",
+              "score": 156,
+              "size": 44
+            }
+          },
+          {
+            "seed": 100000,
+            "split": "train",
+            "difficulty": 2,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 0,
+              "size": 0
+            }
+          },
+          {
+            "seed": 100000,
+            "split": "train",
+            "difficulty": 3,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 0,
+              "size": 0
+            }
+          },
+          {
+            "seed": 100001,
+            "split": "train",
+            "difficulty": 1,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 0,
+              "size": 0
+            }
+          },
+          {
+            "seed": 100001,
+            "split": "train",
+            "difficulty": 2,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 0,
+              "size": 0
+            }
+          },
+          {
+            "seed": 100001,
+            "split": "train",
+            "difficulty": 3,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 0,
+              "size": 0
+            }
+          },
+          {
+            "seed": 400000,
+            "split": "heldout",
+            "difficulty": 1,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 0,
+              "size": 0
+            }
+          },
+          {
+            "seed": 400000,
+            "split": "heldout",
+            "difficulty": 2,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 0,
+              "size": 0
+            }
+          },
+          {
+            "seed": 400000,
+            "split": "heldout",
+            "difficulty": 3,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 0,
+              "size": 0
+            }
+          },
+          {
+            "seed": 400001,
+            "split": "heldout",
+            "difficulty": 1,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 0,
+              "size": 0
+            }
+          },
+          {
+            "seed": 400001,
+            "split": "heldout",
+            "difficulty": 2,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 0,
+              "size": 0
+            }
+          },
+          {
+            "seed": 400001,
+            "split": "heldout",
+            "difficulty": 3,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 0,
+              "size": 0
+            }
+          }
+        ],
+        "windows": [
+          {
+            "pass": true,
+            "scenario": null,
+            "split": "heldout",
+            "seats": [
+              "player"
+            ],
+            "curves": {
+              "random": [
+                {
+                  "difficulty": 1,
+                  "n": 16,
+                  "wins": 1,
+                  "rate": 0.0625,
+                  "interval": [
+                    0.01111934476464252,
+                    0.28328737570298945
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 1
+                    }
+                  }
+                },
+                {
+                  "difficulty": 2,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                },
+                {
+                  "difficulty": 3,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                }
+              ],
+              "greedy": [
+                {
+                  "difficulty": 1,
+                  "n": 16,
+                  "wins": 16,
+                  "rate": 1,
+                  "interval": [
+                    0.8063923194655637,
+                    1
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 16
+                    }
+                  }
+                },
+                {
+                  "difficulty": 2,
+                  "n": 16,
+                  "wins": 6,
+                  "rate": 0.375,
+                  "interval": [
+                    0.18481232558863633,
+                    0.6135895945449727
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 6
+                    }
+                  }
+                },
+                {
+                  "difficulty": 3,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                }
+              ],
+              "informed": [
+                {
+                  "difficulty": 1,
+                  "n": 16,
+                  "wins": 16,
+                  "rate": 1,
+                  "interval": [
+                    0.8063923194655637,
+                    1
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 16
+                    }
+                  }
+                },
+                {
+                  "difficulty": 2,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                },
+                {
+                  "difficulty": 3,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                }
+              ]
+            },
+            "witnesses": [
+              {
+                "policy": "greedy",
+                "difficulty": 2,
+                "rate": 0.375,
+                "decline": {
+                  "easier": 1,
+                  "harder": 3,
+                  "easierOnly": 16,
+                  "harderOnly": 0,
+                  "pValue": 0.000030517578125
+                }
+              }
+            ],
+            "competence": null,
+            "policySources": {
+              "random": "legal-random",
+              "greedy": "train-only immediate rewards",
+              "informed": "train-only verifier outcomes"
+            },
+            "declaredInformed": {
+              "file": "agents/informed.mjs",
+              "measurement": "run ga trust '/home/user/Game-Anything-Claude-Make/java-night-shift' after reviewing 'agents/informed.mjs'"
+            },
+            "band": [
+              0.2,
+              0.8
+            ],
+            "trainEpisodes": 48,
+            "heldoutEpisodesPerPolicyPerTier": 16,
+            "maxSteps": 1000,
+            "elapsedMs": 23758
+          }
+        ],
+        "window": {
+          "pass": true,
+          "scenario": null,
+          "split": "heldout",
+          "seats": [
+            "player"
+          ],
+          "curves": {
+            "random": [
+              {
+                "difficulty": 1,
+                "n": 16,
+                "wins": 1,
+                "rate": 0.0625,
+                "interval": [
+                  0.01111934476464252,
+                  0.28328737570298945
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 1
+                  }
+                }
+              },
+              {
+                "difficulty": 2,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              },
+              {
+                "difficulty": 3,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              }
+            ],
+            "greedy": [
+              {
+                "difficulty": 1,
+                "n": 16,
+                "wins": 16,
+                "rate": 1,
+                "interval": [
+                  0.8063923194655637,
+                  1
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 16
+                  }
+                }
+              },
+              {
+                "difficulty": 2,
+                "n": 16,
+                "wins": 6,
+                "rate": 0.375,
+                "interval": [
+                  0.18481232558863633,
+                  0.6135895945449727
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 6
+                  }
+                }
+              },
+              {
+                "difficulty": 3,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              }
+            ],
+            "informed": [
+              {
+                "difficulty": 1,
+                "n": 16,
+                "wins": 16,
+                "rate": 1,
+                "interval": [
+                  0.8063923194655637,
+                  1
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 16
+                  }
+                }
+              },
+              {
+                "difficulty": 2,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              },
+              {
+                "difficulty": 3,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              }
+            ]
+          },
+          "witnesses": [
+            {
+              "policy": "greedy",
+              "difficulty": 2,
+              "rate": 0.375,
+              "decline": {
+                "easier": 1,
+                "harder": 3,
+                "easierOnly": 16,
+                "harderOnly": 0,
+                "pValue": 0.000030517578125
+              }
+            }
+          ],
+          "competence": null,
+          "policySources": {
+            "random": "legal-random",
+            "greedy": "train-only immediate rewards",
+            "informed": "train-only verifier outcomes"
+          },
+          "declaredInformed": {
+            "file": "agents/informed.mjs",
+            "measurement": "run ga trust '/home/user/Game-Anything-Claude-Make/java-night-shift' after reviewing 'agents/informed.mjs'"
+          },
+          "band": [
+            0.2,
+            0.8
+          ],
+          "trainEpisodes": 48,
+          "heldoutEpisodesPerPolicyPerTier": 16,
+          "maxSteps": 1000,
+          "elapsedMs": 23758
+        },
+        "trustedPolicies": [],
+        "equivalence": {
+          "steps": 40,
+          "mismatchAt": -1
+        }
+      }
+    },
+    "launch": {
+      "status": "PASS",
+      "summary": "loads, API complete, no errors · Package layout WARNING: brief.md, design/concept.md, design/sources.md, production/checkpoints.json, production/evidence/style-flat-desktop-en.png, production/evidence/style-flat-desktop-ko.png, production/evidence/style-flat-tablet-en.png, production/evidence/style-flat-tablet-ko.png, production/evidence/style-neon-desktop-en.png, production/evidence/style-neon-desktop-ko.png, production/evidence/style-neon-tablet-en.png, production/evidence/style-neon-tablet-ko.png, production/evidence/target-set-flat.json, production/evidence/target-set-neon.json, production/evidence/target-set.json, production/style/mockup.html, production/style/REVIEW.md · Fix: Move these files outside the game package. Use --evidence-dir for verification evidence.",
+      "details": {
+        "url": "http://127.0.0.1:42471/game/index.html?seed=1",
+        "errors": [],
+        "api": {
+          "missing": [],
+          "json": true,
+          "status": "playing",
+          "n": 12,
+          "idle": 1,
+          "noId": 0
+        },
+        "packageLayout": {
+          "status": "WARNING",
+          "processPaths": [
+            "brief.md",
+            "design/concept.md",
+            "design/sources.md",
+            "production/checkpoints.json",
+            "production/evidence/style-flat-desktop-en.png",
+            "production/evidence/style-flat-desktop-ko.png",
+            "production/evidence/style-flat-tablet-en.png",
+            "production/evidence/style-flat-tablet-ko.png",
+            "production/evidence/style-neon-desktop-en.png",
+            "production/evidence/style-neon-desktop-ko.png",
+            "production/evidence/style-neon-tablet-en.png",
+            "production/evidence/style-neon-tablet-ko.png",
+            "production/evidence/target-set-flat.json",
+            "production/evidence/target-set-neon.json",
+            "production/evidence/target-set.json",
+            "production/style/mockup.html",
+            "production/style/REVIEW.md"
+          ],
+          "fix": "Move these files outside the game package. Use --evidence-dir for verification evidence."
+        }
+      }
+    },
+    "determinism": {
+      "status": "PASS",
+      "summary": "5 games (750 actions) replayed identically step by step",
+      "details": {
+        "diffs": [],
+        "steps": 750
+      }
+    },
+    "world": {
+      "status": "PASS",
+      "summary": "world 64% of screen, actions in the world, median 117 words",
+      "details": {
+        "problems": [],
+        "shots": [
+          {
+            "id": "s1001-t000-ko-desktop",
+            "lang": "ko",
+            "worldShare": 0.644,
+            "actions": 12,
+            "actionsInWorld": 12,
+            "words": 158
+          },
+          {
+            "id": "s1001-t003-ko-desktop",
+            "lang": "ko",
+            "worldShare": 0.664,
+            "actions": 17,
+            "actionsInWorld": 17,
+            "words": 150
+          },
+          {
+            "id": "s1001-t006-ko-desktop",
+            "lang": "ko",
+            "worldShare": 0.623,
+            "actions": 8,
+            "actionsInWorld": 8,
+            "words": 135
+          },
+          {
+            "id": "s1001-t010-ko-desktop",
+            "lang": "ko",
+            "worldShare": 0.644,
+            "actions": 12,
+            "actionsInWorld": 12,
+            "words": 123
+          },
+          {
+            "id": "s1001-t000-en-desktop",
+            "lang": "en",
+            "worldShare": 0.63,
+            "actions": 12,
+            "actionsInWorld": 12,
+            "words": 111
+          },
+          {
+            "id": "s1001-t003-en-desktop",
+            "lang": "en",
+            "worldShare": 0.66,
+            "actions": 17,
+            "actionsInWorld": 17,
+            "words": 117
+          },
+          {
+            "id": "s1001-t006-en-desktop",
+            "lang": "en",
+            "worldShare": 0.623,
+            "actions": 8,
+            "actionsInWorld": 8,
+            "words": 98
+          },
+          {
+            "id": "s1001-t010-en-desktop",
+            "lang": "en",
+            "worldShare": 0.64,
+            "actions": 12,
+            "actionsInWorld": 12,
+            "words": 86
+          }
+        ],
+        "thresholds": {
+          "minWorldDesktop": 0.6,
+          "minWorldPhone": 0.5,
+          "minWorldAny": 0.45,
+          "minActionsInWorld": 0.6,
+          "maxWordsMedian": 80,
+          "maxWordsAny": 140
+        },
+        "checks": {
+          "words": {
+            "status": "NOT_APPLICABLE",
+            "summary": "ga.json declares a text-driven mechanic"
+          }
+        }
+      }
+    },
+    "life": {
+      "status": "PASS",
+      "summary": "2 visible characters, 12 responsive actions, 7 lines from 1 speakers, 0 NPC exchanges,  depth",
+      "details": {
+        "seed": 1000,
+        "platform": "desktop",
+        "lang": "ko",
+        "cast": [
+          {
+            "id": "r1",
+            "role": "player"
+          },
+          {
+            "id": "foreman",
+            "role": "npc"
+          }
+        ],
+        "largestCast": 2,
+        "lines": [
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          },
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          },
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          },
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          },
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          },
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          },
+          {
+            "speaker": "foreman",
+            "recipient": "r1",
+            "kind": "bark"
+          }
+        ],
+        "actions": [
+          {
+            "index": 0,
+            "id": "b-for-each",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 16,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "id": "wait",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 14,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "id": "b-skip-c",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 16,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "id": "b-ship-c",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 17,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "id": "b-close",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 16,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "id": "b-ship-i",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 16,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "id": "run",
+            "stateChanges": [
+              "r1",
+              "foreman"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 16,
+                "prompt": true
+              },
+              {
+                "actor": "foreman",
+                "ms": 16,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 7,
+            "id": "undo",
+            "stateChanges": [
+              "r1"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 16,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 8,
+            "id": "run",
+            "stateChanges": [
+              "r1",
+              "foreman"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 17,
+                "prompt": true
+              },
+              {
+                "actor": "foreman",
+                "ms": 17,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 9,
+            "id": "b-div",
+            "stateChanges": [],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 17,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 16,
+            "id": "wait",
+            "stateChanges": [],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 17,
+                "prompt": true
+              }
+            ]
+          },
+          {
+            "index": 24,
+            "id": "run",
+            "stateChanges": [
+              "foreman"
+            ],
+            "reactions": [
+              {
+                "actor": "r1",
+                "ms": 16,
+                "prompt": true
+              },
+              {
+                "actor": "foreman",
+                "ms": 16,
+                "prompt": true
+              }
+            ]
+          }
+        ],
+        "depthModes": [],
+        "npcInteractions": 0,
+        "playerInteractions": 0,
+        "checks": {
+          "depth": {
+            "status": "NOT_APPLICABLE",
+            "summary": "Cast configuration uses a flat composition"
+          }
+        },
+        "stateChanges": 12,
+        "speakers": [
+          "foreman"
+        ],
+        "barks": 7,
+        "responseMs": 300,
+        "problems": [],
+        "errors": []
+      }
+    },
+    "notext": {
+      "status": "NOT_APPLICABLE",
+      "summary": "ga.json notext.textDriven declares that reading or entering text is part of play",
+      "details": {}
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:dabee56c7090390bc0ff8f1160e6249177605b26b47432249e172b529b6bd00d",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:dabee56c7090390bc0ff8f1160e6249177605b26b47432249e172b529b6bd00d"
+  },
+  "reportFile": "qa/subsets/i18n-env-launch-determinism-world-life-notext/verification.json",
+  "savedFullReport": null
+}

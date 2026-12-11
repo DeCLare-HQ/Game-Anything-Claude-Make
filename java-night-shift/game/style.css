@@ -89,3 +89,4 @@ body { font-family: var(--ui-font); font-size: 18px; }
 
 /* The kernel's run history is not used: the result panel reports the shift. */
 .band.bottom [data-ga-history-container] { display: none !important; }
+.bubble, .note, .result, .intro { word-break: keep-all; overflow-wrap: anywhere; }

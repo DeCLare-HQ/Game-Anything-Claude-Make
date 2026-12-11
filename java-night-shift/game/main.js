@@ -427,7 +427,8 @@
     const head = toScreen(FOREMAN.x + 42, FOREMAN.y);
     bubbles.innerHTML = '';
     const bub = document.createElement('div'); bub.className = 'bubble bark ga-dialogue';
-    const key = S.bay === 1 && !S.tokens.length && S.foreman === 'foreman.cleared' ? 'foreman.split' : S.foreman;
+    const key = status !== 'playing' ? `foreman.${status}`
+      : S.bay === 1 && !S.tokens.length && S.foreman === 'foreman.cleared' ? 'foreman.split' : S.foreman;
     if (key !== barkKey) { barkKey = key; barkSerial += 1; }
     bub.innerHTML = '<canvas width="60" height="60" aria-hidden="true"></canvas><b></b><span data-ga-life-line></span>';
     drawFace(bub.querySelector('canvas'));
