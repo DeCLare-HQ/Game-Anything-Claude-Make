@@ -1,0 +1,6 @@
+node_modules/
+.ga-tmp/
+package.json
+package-lock.json
+*/qa/shots/
+.serena/cache/
