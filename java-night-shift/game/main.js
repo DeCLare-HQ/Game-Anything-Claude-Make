@@ -439,11 +439,21 @@
     const right = Math.min(head.x + 70, (docked ? cam.W : tr.left) - 16);
     bub.style.maxWidth = `${Math.min(460, right - 16)}px`;
     bubbles.appendChild(bub);
-    const box = bub.getBoundingClientRect();
-    const left = Math.max(16, right - box.width);
-    bub.style.left = `${left}px`;
-    bub.style.top = `${Math.max(60, head.y - 10 - box.height)}px`;
-    bub.style.setProperty('--tail', `${head.x - (left + box.width / 2)}px`);
+    let box = bub.getBoundingClientRect();
+    if (head.y - 10 - box.height >= 60) {
+      const left = Math.max(16, right - box.width);
+      bub.style.left = `${left}px`;
+      bub.style.top = `${head.y - 10 - box.height}px`;
+      bub.style.setProperty('--tail', `${head.x - (left + box.width / 2)}px`);
+    } else {
+      // No room above the foreman (portrait): speak from the side of the monitor instead.
+      const edge = toScreen(FOREMAN.x - 6, 0).x;
+      bub.classList.add('side');
+      bub.style.maxWidth = `${Math.min(460, edge - 28)}px`;
+      box = bub.getBoundingClientRect();
+      bub.style.left = `${edge - 12 - box.width}px`;
+      bub.style.top = `${Math.max(60, head.y - 8)}px`;
+    }
     noteFor(replay && !replay.done ? null : S.last);
     document.querySelector('.result')?.remove();
     if (status !== 'playing' && (!replay || replay.done)) {
