@@ -1,7 +1,7 @@
 // A Japanese oden hot pot simmering on a portable gas stove. The steam puffs reuse the soft-disc recipe of the
 // fire effects and the bubble pops follow the potion's; the pot, broth and ingredients are drawn here.
 import { fit, hex, mix, luma, clamp, rand, TAU } from "../../core/index.js";
-import { noiseFor, looped, soft, floorLight } from "./_lib.js";
+import { noiseFor, looped, floorLight } from "./_lib.js";
 import { Layer } from "../pickups/_lib.js";
 
 export const meta = {
@@ -98,7 +98,7 @@ function stove(p, t) {
   // the burner well, a dark dish sunk in the plate, with the burner cap in its middle
   p.ellipse(0, BURN.y, BURN.rx + 7, BURN.ry + 2.4, (x, y) => {
     const d = ell(x, y, BURN.y, BURN.rx + 7, BURN.ry + 2.4);
-    return d > 0.82 ? (y < BURN.y ? METAL[1] : METAL[5]) : y < BURN.y ? METAL[0] : METAL[1];
+    return d > 0.82 ? (y < BURN.y ? METAL[1] : METAL[4]) : y < BURN.y ? METAL[0] : METAL[1];
   });
   p.ellipse(0, BURN.y, BURN.rx, BURN.ry, (x, y) => (ell(x, y, BURN.y, BURN.rx, BURN.ry) > 0.7 ? METAL[2] : METAL[0]));
   p.ellipse(0, BURN.y - 0.5, 6, 6 * TILT, (x, y) => (y < BURN.y - 1 ? METAL[4] : METAL[3]));
@@ -363,15 +363,28 @@ function bubbles(p, t, C, S) {
   });
 }
 
+// a disc of ordered dither: its density falls off towards the rim, so a puff thins at the edge without any
+// in-between colors
+function dither(p, x, y, r, c, a) {
+  if (a <= 0.02 || r < 0.5) return;
+  p.shade(x - r, y - r, x + r, y + r, (px, py, out) => {
+    const d = Math.hypot(px - x, py - y) / r;
+    if (d > 1) return;
+    out.a = a * (1 - d * d * 0.7);
+    return c;
+  });
+}
+
 // steam rising off the broth: big soft puffs, each three nested translucent discs so the edge feathers out,
 // thickest just over the surface and thinning to nothing as they rise, sway and lean in the draught
 function steam(p, t, C, S) {
   looped(t, D, 22, S + 300, (r) => ({ x: r.range(-24, 24), y: BROTH.y - r.range(1, 5), vy: r.range(11, 17), life: r.range(2.2, 3), s: r.range(3, 5), f: r.range(1.2, 2.2), w: r.range(0, TAU), drift: r.range(-2, 6) }), (q, age) => {
     const u = age / q.life, x = q.x * (1 - u * 0.4) + q.drift * u * 2.5 + Math.sin(age * q.f + q.w) * (1 + 4 * u), y = q.y - q.vy * age - 3 * age * age;
-    const r = q.s * (0.7 + u * 1.5), a = Math.min(1, u * 5) * (1 - u) ** 1.6 * 0.5;
-    soft(p, x, y, r, STEAM, a * 0.22);
-    soft(p, x, y + r * 0.1, r * 0.72, STEAM, a * 0.25);
-    soft(p, x - r * 0.15, y - r * 0.2, r * 0.42, WHITE, a * 0.3);
+    const r = q.s * (0.7 + u * 1.5), f = Math.min(1, u * 5) * (1 - u) ** 1.2;
+    // a dim violet haze, a pale peach body and a solid cream heart while the puff is young
+    dither(p, x, y, r * 1.1, PX[2], f * 0.55);
+    dither(p, x, y + r * 0.05, r * 0.75, PX[8], f * 0.75);
+    dither(p, x - r * 0.15, y - r * 0.2, r * 0.45, PX[9], f * 1.3);
   });
   // thin wisps curling up out of it
   looped(t, D, 8, S + 400, (r) => ({ x: r.range(-20, 20), vy: r.range(16, 24), life: r.range(1.2, 1.8), f: r.range(3, 4.5), w: r.range(0, TAU), side: r.sign() }), (q, age) => {
@@ -380,7 +393,7 @@ function steam(p, t, C, S) {
       if (a < 0) break;
       const x = q.x + Math.sin(a * q.f + q.w) * (1 + a * 4) * q.side, y = BROTH.y - 4 - q.vy * a;
       const k = (1 - a / q.life) * Math.min(1, a / 0.2) * (1 - i / 12);
-      p.blend(x, y, i < 3 ? WHITE : STEAM, k * 0.55);
+      p.dot(x, y, i < 3 ? PX[10] : PX[15], k * 0.8);
     }
   });
 }
@@ -394,12 +407,6 @@ export function draw(p, t, o) {
   // a warm and a blue pool on the floor, the stove, the far flames
   floorLight(p, 0, 0.5, 60, 9, F[2], 0.16 * fl);
   stove(p, t);
-  // the pot's shadow on the plate round the burner
-  for (let y = -26; y <= -8; y++)
-    for (let x = -36; x <= 36; x++) {
-      const d = ell(x + 0.5, y + 0.5, BURN.y - 1, 33, 33 * TILT);
-      if (d < 1) p.dot(x, y, INKB, 0.5 * (1 - d * d));
-    }
   flames(p, t, F, S, false);
   flames(p, t, F, S, true);
 
